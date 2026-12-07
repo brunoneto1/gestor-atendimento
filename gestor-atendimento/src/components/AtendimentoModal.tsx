@@ -32,6 +32,8 @@ const motivos = [
   'Reclamação',
   'Outro',
   'teste',
+  'Orçamento',
+  
 ]
 
 function novoFormulario(): FormularioAtendimento {
