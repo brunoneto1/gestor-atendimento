@@ -7,15 +7,20 @@ type AtendimentosTableProps = {
   records: Atendimento[]
   period: 'today' | 'history'
   onNewAttendance?: () => void
+  onEditAttendance?: (atendimento: Atendimento) => void
+  onDeleteAttendance?: (atendimento: Atendimento) => void
 }
 
 export default function AtendimentosTable({
   records,
   period,
   onNewAttendance,
+  onEditAttendance,
+  onDeleteAttendance,
 }: AtendimentosTableProps) {
   const [busca, setBusca] = useState('')
   const history = period === 'history'
+  const showActions = Boolean(onEditAttendance && onDeleteAttendance)
   const filtrados = records.filter((atendimento) => {
     const termo = busca.trim().toLocaleLowerCase('pt-BR')
     return (
@@ -79,6 +84,7 @@ export default function AtendimentosTable({
                 <th>Atendido por</th>
                 <th>Venda</th>
                 <th className="amount-cell">Valor</th>
+                {showActions && <th className="table-actions-heading">Ações</th>}
               </tr>
             </thead>
             <tbody>
@@ -110,6 +116,26 @@ export default function AtendimentosTable({
                   <td className="amount-cell">
                     {atendimento.venda ? formatCurrency(atendimento.valor) : '—'}
                   </td>
+                  {showActions && (
+                    <td className="table-actions">
+                      <button
+                        aria-label={`Editar atendimento de ${atendimento.cliente}`}
+                        className="table-action-button"
+                        onClick={() => onEditAttendance?.(atendimento)}
+                        type="button"
+                      >
+                        Editar
+                      </button>
+                      <button
+                        aria-label={`Excluir atendimento de ${atendimento.cliente}`}
+                        className="table-action-button table-action-button-danger"
+                        onClick={() => onDeleteAttendance?.(atendimento)}
+                        type="button"
+                      >
+                        Excluir
+                      </button>
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>

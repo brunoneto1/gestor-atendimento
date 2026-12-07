@@ -483,6 +483,44 @@ td {
   text-align: right;
 }
 
+.table-actions-heading {
+  text-align: center;
+}
+
+.table-actions {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.table-actions .table-action-button + .table-action-button {
+  margin-left: 7px;
+}
+
+.table-action-button {
+  min-height: 28px;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--foreground);
+  background: var(--surface-muted);
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.table-action-button:hover {
+  border-color: #78515e;
+  background: #43353b;
+}
+
+.table-action-button-danger {
+  color: #ff9aab;
+}
+
+.table-action-button-danger:hover {
+  border-color: #8b4052;
+  background: #492832;
+}
+
 .page-footer {
   padding: 21px 0 0;
   color: #71636a;

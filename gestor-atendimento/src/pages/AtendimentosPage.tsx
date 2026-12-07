@@ -1,16 +1,40 @@
 import { useRef } from 'react'
 import AtendimentosTable from '../components/AtendimentosTable'
-import NovoAtendimentoModal, {
-  type NovoAtendimentoModalRef,
-} from '../components/NovoAtendimentoModal'
+import AtendimentoModal, { type AtendimentoModalRef } from '../components/AtendimentoModal'
 import { PlusIcon } from '../components/Icons'
 import SummaryCards from '../components/SummaryCards'
 import { useAtendimentos } from '../context/AtendimentosContext'
 import { localDateTime } from '../lib/format'
 
 export default function AtendimentosPage() {
-  const { atendimentos, adicionarAtendimento } = useAtendimentos()
-  const modalRef = useRef<NovoAtendimentoModalRef>(null)
+  const {
+    atendimentos,
+    loading,
+    erro,
+    carregarAtendimentos,
+    adicionarAtendimento,
+  } = useAtendimentos()
+  const modalRef = useRef<AtendimentoModalRef>(null)
+
+  if (loading) {
+    return <p className="page-description" role="status">Carregando…</p>
+  }
+
+  if (erro) {
+    return (
+      <section className="empty-state" role="alert">
+        <p>{erro}</p>
+        <button
+          className="secondary-button"
+          onClick={() => void carregarAtendimentos()}
+          type="button"
+        >
+          Tentar de novo
+        </button>
+      </section>
+    )
+  }
+
   const registrosDeHoje = atendimentos.filter(
     (atendimento) => atendimento.data === localDateTime().data,
   )
@@ -35,7 +59,7 @@ export default function AtendimentosPage() {
         period="today"
         onNewAttendance={() => modalRef.current?.open()}
       />
-      <NovoAtendimentoModal ref={modalRef} onAddAtendimento={adicionarAtendimento} />
+      <AtendimentoModal ref={modalRef} onSave={adicionarAtendimento} />
     </>
   )
 }

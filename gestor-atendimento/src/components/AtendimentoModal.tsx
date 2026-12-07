@@ -16,12 +16,12 @@ type FormularioAtendimento = {
   observacoes: string
 }
 
-export type NovoAtendimentoModalRef = {
-  open: () => void
+export type AtendimentoModalRef = {
+  open: (atendimento?: Atendimento) => void
 }
 
-type NovoAtendimentoModalProps = {
-  onAddAtendimento: (atendimento: Atendimento) => void
+type AtendimentoModalProps = {
+  onSave: (atendimento: Atendimento) => Promise<string | null>
 }
 
 const motivos = [
@@ -49,15 +49,35 @@ function novoFormulario(): FormularioAtendimento {
   }
 }
 
-const NovoAtendimentoModal = forwardRef<NovoAtendimentoModalRef, NovoAtendimentoModalProps>(
-  function NovoAtendimentoModal({ onAddAtendimento }, ref) {
+const AtendimentoModal = forwardRef<AtendimentoModalRef, AtendimentoModalProps>(
+  function AtendimentoModal({ onSave }, ref) {
   const [isOpen, setIsOpen] = useState(false)
   const [form, setForm] = useState<FormularioAtendimento>(novoFormulario)
   const [erro, setErro] = useState('')
+  const [editingId, setEditingId] = useState<number | null>(null)
+  const [gravando, setGravando] = useState(false)
 
-  const open = useCallback(() => {
+  const open = useCallback((atendimento?: Atendimento) => {
     setErro('')
-    setForm((atual) => ({ ...atual, ...localDateTime() }))
+    if (atendimento) {
+      setEditingId(atendimento.id)
+      setForm({
+        cliente: atendimento.cliente,
+        telefone: atendimento.telefone,
+        filial: atendimento.filial,
+        data: atendimento.data,
+        horario: atendimento.horario,
+        motivo: atendimento.motivo,
+        atendente: atendimento.atendente,
+        venda: atendimento.venda ? 'sim' : 'nao',
+        valor: atendimento.venda ? String(atendimento.valor) : '',
+        pedido: atendimento.pedido,
+        observacoes: atendimento.observacoes,
+      })
+    } else {
+      setEditingId(null)
+      setForm((atual) => ({ ...atual, ...localDateTime() }))
+    }
     setIsOpen(true)
   }, [])
 
@@ -80,7 +100,7 @@ const NovoAtendimentoModal = forwardRef<NovoAtendimentoModalRef, NovoAtendimento
     setForm((atual) => ({ ...atual, [campo]: valor }))
   }
 
-  function salvarAtendimento(event: FormEvent<HTMLFormElement>) {
+  async function salvarAtendimento(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const valor = form.venda === 'sim' ? Number(form.valor.replace(',', '.')) : 0
 
@@ -89,22 +109,38 @@ const NovoAtendimentoModal = forwardRef<NovoAtendimentoModalRef, NovoAtendimento
       return
     }
 
-    onAddAtendimento({
-      id: Date.now(),
-      cliente: form.cliente.trim(),
-      telefone: form.telefone.trim(),
-      filial: form.filial.trim(),
-      data: form.data,
-      horario: form.horario,
-      motivo: form.motivo,
-      atendente: form.atendente.trim(),
-      venda: form.venda === 'sim',
-      valor,
-      pedido: form.pedido.trim(),
-      observacoes: form.observacoes.trim(),
-    })
-    close()
-    setForm(novoFormulario())
+    setErro('')
+    setGravando(true)
+
+    try {
+      const erroAoSalvar = await onSave({
+        id: editingId ?? Date.now(),
+        cliente: form.cliente.trim(),
+        telefone: form.telefone.trim(),
+        filial: form.filial.trim(),
+        data: form.data,
+        horario: form.horario,
+        motivo: form.motivo,
+        atendente: form.atendente.trim(),
+        venda: form.venda === 'sim',
+        valor,
+        pedido: form.pedido.trim(),
+        observacoes: form.observacoes.trim(),
+      })
+
+      if (erroAoSalvar) {
+        setErro(erroAoSalvar)
+        return
+      }
+
+      close()
+      setForm(novoFormulario())
+      setEditingId(null)
+    } catch (error) {
+      setErro(error instanceof Error ? error.message : 'Não foi possível salvar o atendimento.')
+    } finally {
+      setGravando(false)
+    }
   }
 
   if (!isOpen) return null
@@ -124,9 +160,15 @@ const NovoAtendimentoModal = forwardRef<NovoAtendimentoModalRef, NovoAtendimento
       >
         <div className="modal-heading">
           <div>
-            <p className="eyebrow">NOVO REGISTRO</p>
-            <h2 id="modal-title">Novo atendimento</h2>
-            <p>Preencha os dados do contato realizado.</p>
+            <p className="eyebrow">{editingId === null ? 'NOVO REGISTRO' : 'EDITAR REGISTRO'}</p>
+            <h2 id="modal-title">
+              {editingId === null ? 'Novo atendimento' : 'Editar atendimento'}
+            </h2>
+            <p>
+              {editingId === null
+                ? 'Preencha os dados do contato realizado.'
+                : 'Atualize os dados do atendimento.'}
+            </p>
           </div>
           <button
             aria-label="Fechar formulário"
@@ -264,8 +306,12 @@ const NovoAtendimentoModal = forwardRef<NovoAtendimentoModalRef, NovoAtendimento
             <button className="secondary-button" onClick={close} type="button">
               Cancelar
             </button>
-            <button className="primary-button" type="submit">
-              Salvar atendimento
+            <button className="primary-button" type="submit" disabled={gravando}>
+              {gravando
+                ? 'Salvando…'
+                : editingId === null
+                  ? 'Salvar atendimento'
+                  : 'Salvar alterações'}
             </button>
           </div>
         </form>
@@ -275,4 +321,4 @@ const NovoAtendimentoModal = forwardRef<NovoAtendimentoModalRef, NovoAtendimento
   },
 )
 
-export default NovoAtendimentoModal
+export default AtendimentoModal
