@@ -671,6 +671,90 @@ td {
   color-scheme: dark;
 }
 
+.form-field .custom-select {
+  width: 100%;
+}
+
+.custom-select {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+  border: 1px solid #514047;
+  border-radius: 7px;
+  color: var(--foreground);
+  background: #241e21;
+  font-size: 10px;
+  text-align: left;
+}
+
+.custom-select:focus-visible {
+  border-color: #a34a64;
+  outline: 0;
+  box-shadow: 0 0 0 3px rgb(139 24 53 / 15%);
+}
+
+.custom-select[aria-invalid='true'] {
+  border-color: var(--primary);
+}
+
+.custom-select:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.custom-select-placeholder {
+  color: #776a70;
+}
+
+.custom-select-chevron {
+  color: var(--orange);
+}
+
+.custom-select-listbox {
+  z-index: 20;
+  overflow-y: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: var(--foreground);
+  background: var(--surface);
+  box-shadow: 0 12px 30px rgb(0 0 0 / 40%);
+}
+
+.custom-select-option {
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  padding: 7px 9px;
+  border-left: 2px solid transparent;
+  border-radius: 4px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.custom-select-option:hover,
+.custom-select-option-active {
+  background: color-mix(in srgb, var(--primary) 24%, transparent);
+}
+
+.custom-select-option-selected {
+  border-left-color: var(--orange);
+  background: var(--primary);
+}
+
+.form-field input[aria-invalid='true'] {
+  border-color: var(--primary);
+}
+
+.field-error {
+  margin: -2px 0 0;
+  color: #ff9aab;
+  font-size: 10px;
+}
+
 .form-field textarea {
   min-height: 70px;
   resize: vertical;
@@ -708,6 +792,24 @@ td {
 .modal-actions .secondary-button {
   min-height: 39px;
   font-size: 10px;
+}
+
+.confirm-dialog-card {
+  width: min(440px, 100%);
+}
+
+.confirm-dialog-card .modal-heading {
+  padding-bottom: 16px;
+  border-bottom: 0;
+}
+
+.confirm-delete-button {
+  background: var(--primary);
+}
+
+.modal-actions button:disabled {
+  cursor: wait;
+  opacity: 0.65;
 }
 
 @media (max-width: 680px) {

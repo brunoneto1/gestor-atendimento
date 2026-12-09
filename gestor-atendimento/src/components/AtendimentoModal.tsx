@@ -1,6 +1,7 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useState, type FormEvent } from 'react'
 import { localDateTime } from '../lib/format'
 import type { Atendimento } from '../types'
+import Select from './Select'
 
 type FormularioAtendimento = {
   cliente: string
@@ -15,6 +16,8 @@ type FormularioAtendimento = {
   pedido: string
   observacoes: string
 }
+
+type CamposInvalidos = Partial<Record<'filial' | 'horario' | 'motivo', string>>
 
 export type AtendimentoModalRef = {
   open: (atendimento?: Atendimento) => void
@@ -33,8 +36,90 @@ const motivos = [
   'Outro',
   'teste',
   'Orçamento',
+  'Vaga de emprego',
   
+
 ]
+const filiais = [
+    'FILIAL - 01 (CENTRO CG I)',
+    'FILIAL - 02 (HIPER)',
+    'FILIAL - 03 (CATOLÉ)',
+    'FILIAL - 04 (CENTRO CG II)',
+    'FILIAL - 05 (CENTRO CG III)',
+    'FILIAL - 06 (MANAIRA I)',
+    'FILIAL - 08 (SAPÉ)',
+    'FILIAL - 09 (GUARABIRA I)',
+    'FILIAL - 10 (CRUZEIRO)',
+    'FILIAL - 11 (CENTRO CG IIII)',
+    'FILIAL - 12 (TORRE)',
+    'FILIAL - 14 (SHOP MANGABEIRA)',
+    'FILIAL - 15 (MALVINAS)',
+    'FILIAL - 16 (CABO BRANCO)',
+    'FILIAL - 17 (MANÁIRA III)',
+    'FILIAL - 18 (SHOP CATOLÉ)',
+    'FILIAL - 19 (MANAIRA III)',
+    'FILIAL - 20 (TAMBAU)',
+    'FILIAL - 21 (GUARABIRA II)',
+    'FILIAL - 22 (MANGABEIRA I)',
+    'FILIAL - 23 (BANCARIOS)',
+    'FILIAL - 24 (MONTEIRO)',
+    'FILIAL - 25 (SOLANEA)',
+    'FILIAL - 26 (POSTO I)',
+    'FILIAL - 27 (MAMANGUAPE I)',
+    'FILIAL - 28 (LIBERADADE)',
+    'FILIAL - 30 (EXPEDICIONARIOS)',
+    'FILIAL - 31 (INTERMARES I)',
+    'FILIAL - 32 (LAGOA CENTRO)',
+    'FILIAL - 33 (VALENTINA)',
+    'FILIAL - 34 (MANAIRA II)',
+    'FILIAL - 36 (GEISEL I)',
+    'FILIAL - 37 (CENTRO JP II)',
+    'FILIAL - 39 (CENTRO JP I)',
+    'FILIAL - 40 (TAMBIA)',
+    'FILIAL - 41 (ESTADOS)',
+    'FILIAL - 42 (INTERMARES II)',
+    'FILIAL - 43 (SANTA RITA I)',
+    'FILIAL - 44 (BESSA)',
+    'FILIAL - 45 (GEISEL II)',
+    'FILIAL - 46 (ITABAIANA)',
+    'FILIAL - 47 (QUEIMADAS)',
+    'FILIAL - 48 (CENTRO JP III)',
+    'FILIAL - 49 (GUARABIRA III)',
+    'FILIAL - 51 (CARUARU I)',
+    'FILIAL - 52 (CARUARU II)',
+    'FILIAL - 54 (NATAL)',
+    'FILIAL - 55 (SANTA CRUZ)',
+    'FILIAL - 56 (SANTA RITA II)',
+    'FILIAL - 57 (JOSÉ PINHEIRO)',
+    'FILIAL - 58 (CENTRO CG IIIII)',
+    'FILIAL - 59 (POCINHOS)',
+    'FILIAL - 60 (MAMANGUAPE II)',
+    'FILIAL - 61 (JARDIN OCEANIA)',
+    'FILIAL - 62 (MANGABEIRA II)',
+    'FILIAL - 63 (ÁGUA FRIA)',
+    'FILIAL - 64 (SHOP MANAIRA)',
+    'FILIAL - 65 (MANAIRA IIII)',
+    'FILIAL - 66 (AEROCLUBE)',
+    'FILIAL - 67 (POSTO 2)',
+    'FILIAL - 68 (SURUBIM)',
+    'FILIAL - 69 (ESTADOS)',
+    'FILIAL - 71 (TAMBAU II)',
+    'FILIAL - 72 (ALTIPLANO)',
+    'FILIAL - 73 (BANCARIOS II)',
+    'FILIAL - 75 (GAMELEIRA)',
+    'FILIAL - 76 (MIRAMAR)',
+    'FILIAL - 77 (SANTO ANTAO)',
+    'FILIAL - 78 (NATAL II)',
+    'FILIAL - 79 (CARUARU III)',
+    'FILIAL - 80 (NATAL III)',
+    'FILIAL - 81 (MANAIRA IIIII)',
+    'FILIAL - 83 (TORITAMA)',
+    'FILIAL - 84 (SANTA CRUZ II)',
+    'FILIAL - 997 (CENTRO)',
+    'Pedpharma (app)',
+    'Pedepharma (site)',
+];
+
 
 function novoFormulario(): FormularioAtendimento {
   return {
@@ -51,16 +136,27 @@ function novoFormulario(): FormularioAtendimento {
   }
 }
 
+function formatarHorario(valor: string) {
+  const digitos = valor.replace(/\D/g, '').slice(0, 4)
+  return digitos.length > 2 ? `${digitos.slice(0, 2)}:${digitos.slice(2)}` : digitos
+}
+
+function horarioValido(valor: string) {
+  return /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(valor)
+}
+
 const AtendimentoModal = forwardRef<AtendimentoModalRef, AtendimentoModalProps>(
   function AtendimentoModal({ onSave }, ref) {
   const [isOpen, setIsOpen] = useState(false)
   const [form, setForm] = useState<FormularioAtendimento>(novoFormulario)
   const [erro, setErro] = useState('')
+  const [errosCampos, setErrosCampos] = useState<CamposInvalidos>({})
   const [editingId, setEditingId] = useState<number | null>(null)
   const [gravando, setGravando] = useState(false)
 
   const open = useCallback((atendimento?: Atendimento) => {
     setErro('')
+    setErrosCampos({})
     if (atendimento) {
       setEditingId(atendimento.id)
       setForm({
@@ -100,10 +196,29 @@ const AtendimentoModal = forwardRef<AtendimentoModalRef, AtendimentoModalProps>(
 
   function atualizarCampo(campo: keyof FormularioAtendimento, valor: string) {
     setForm((atual) => ({ ...atual, [campo]: valor }))
+    if (campo === 'filial' || campo === 'horario' || campo === 'motivo') {
+      setErrosCampos((atuais) => {
+        const atuaisSemErro = { ...atuais }
+        delete atuaisSemErro[campo]
+        return atuaisSemErro
+      })
+    }
   }
 
   async function salvarAtendimento(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    const novosErros: CamposInvalidos = {}
+    if (!form.filial) novosErros.filial = 'Selecione uma filial.'
+    if (!horarioValido(form.horario)) {
+      novosErros.horario = 'Informe um horário válido entre 00:00 e 23:59.'
+    }
+    if (!form.motivo) novosErros.motivo = 'Selecione o motivo do contato.'
+    setErrosCampos(novosErros)
+    if (Object.keys(novosErros).length > 0) {
+      setErro('Revise os campos destacados.')
+      return
+    }
+
     const valor = form.venda === 'sim' ? Number(form.valor.replace(',', '.')) : 0
 
     if (form.venda === 'sim' && (!Number.isFinite(valor) || valor < 0)) {
@@ -206,15 +321,26 @@ const AtendimentoModal = forwardRef<AtendimentoModalRef, AtendimentoModalProps>(
                 value={form.telefone}
               />
             </label>
+
+
+            
             <label className="form-field">
-              <span>Número da filial</span>
-              <input
-                inputMode="numeric"
-                onChange={(event) => atualizarCampo('filial', event.target.value)}
-                placeholder="Ex.: 01"
+              <span id="filial-label">filiais <b>*</b></span>
+              <Select
+                aria-describedby={errosCampos.filial ? 'filial-error' : undefined}
+                aria-labelledby="filial-label"
+                invalid={Boolean(errosCampos.filial)}
+                onChange={(valor) => atualizarCampo('filial', valor)}
+                options={filiais.map((filial) => ({ value: filial, label: filial }))}
                 value={form.filial}
               />
+              {errosCampos.filial && (
+                <p className="field-error" id="filial-error" role="alert">{errosCampos.filial}</p>
+              )}
             </label>
+
+
+            
           </div>
 
           <div className="form-section-title">Detalhes do atendimento</div>
@@ -231,22 +357,50 @@ const AtendimentoModal = forwardRef<AtendimentoModalRef, AtendimentoModalProps>(
             <label className="form-field">
               <span>Horário <b>*</b></span>
               <input
-                onChange={(event) => atualizarCampo('horario', event.target.value)}
-                required
-                type="time"
+                aria-invalid={Boolean(errosCampos.horario) || undefined}
+                aria-describedby={errosCampos.horario ? 'horario-error' : undefined}
+                inputMode="numeric"
+                onBlur={() => {
+                  if (!horarioValido(form.horario)) {
+                    setErrosCampos((atuais) => ({
+                      ...atuais,
+                      horario: 'Informe um horário válido entre 00:00 e 23:59.',
+                    }))
+                  }
+                }}
+                onChange={(event) => {
+                  const horario = formatarHorario(event.target.value)
+                  atualizarCampo('horario', horario)
+                  if (horario.length === 5 && !horarioValido(horario)) {
+                    setErrosCampos((atuais) => ({
+                      ...atuais,
+                      horario: 'Informe um horário válido entre 00:00 e 23:59.',
+                    }))
+                  }
+                }}
+                placeholder="14:30"
+                type="text"
                 value={form.horario}
               />
+              {errosCampos.horario && (
+                <p className="field-error" id="horario-error" role="alert">{errosCampos.horario}</p>
+              )}
             </label>
+
+
             <label className="form-field">
-              <span>Motivo do contato <b>*</b></span>
-              <select
-                onChange={(event) => atualizarCampo('motivo', event.target.value)}
-                required
+              <span id="motivo-label">Motivo do contato <b>*</b></span>
+              <Select
+                aria-describedby={errosCampos.motivo ? 'motivo-error' : undefined}
+                aria-labelledby="motivo-label"
+                invalid={Boolean(errosCampos.motivo)}
+                onChange={(valor) => atualizarCampo('motivo', valor)}
+                options={motivos.map((motivo) => ({ value: motivo, label: motivo }))}
                 value={form.motivo}
-              >
-                <option disabled value="">Selecione</option>
-                {motivos.map((motivo) => <option key={motivo}>{motivo}</option>)}
-              </select>
+              />
+              {errosCampos.motivo && (
+                <p className="field-error" id="motivo-error" role="alert">{errosCampos.motivo}</p>
+              )}
             </label>
             <label className="form-field">
               <span>Quem atendeu <b>*</b></span>
@@ -258,14 +412,16 @@ const AtendimentoModal = forwardRef<AtendimentoModalRef, AtendimentoModalProps>(
               />
             </label>
             <label className="form-field">
-              <span>Houve venda? <b>*</b></span>
-              <select
-                onChange={(event) => atualizarCampo('venda', event.target.value)}
+              <span id="venda-label">Houve venda? <b>*</b></span>
+              <Select
+                aria-labelledby="venda-label"
+                onChange={(valor) => atualizarCampo('venda', valor)}
+                options={[
+                  { value: 'nao', label: 'Não' },
+                  { value: 'sim', label: 'Sim' },
+                ]}
                 value={form.venda}
-              >
-                <option value="nao">Não</option>
-                <option value="sim">Sim</option>
-              </select>
+              />
             </label>
             {form.venda === 'sim' && (
               <label className="form-field">

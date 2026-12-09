@@ -1,7 +1,9 @@
 import { useRef, useState } from 'react'
 import AtendimentosTable from '../components/AtendimentosTable'
 import AtendimentoModal, { type AtendimentoModalRef } from '../components/AtendimentoModal'
+import ConfirmDialog from '../components/ConfirmDialog'
 import SummaryCards from '../components/SummaryCards'
+import type { Atendimento } from '../types'
 import { useAtendimentos } from '../context/AtendimentosContext'
 
 export default function DashboardPage() {
@@ -14,16 +16,13 @@ export default function DashboardPage() {
     removerAtendimento,
   } = useAtendimentos()
   const modalRef = useRef<AtendimentoModalRef>(null)
-  const [erroExclusao, setErroExclusao] = useState<string | null>(null)
+  const [atendimentoParaExcluir, setAtendimentoParaExcluir] = useState<Atendimento | null>(null)
 
-  async function excluirAtendimento(atendimentoId: number, cliente: string) {
-    if (!window.confirm(`Deseja excluir o atendimento de ${cliente}?`)) return
-
-    setErroExclusao(null)
-    const mensagem = await removerAtendimento(atendimentoId)
-    if (mensagem) {
-      setErroExclusao(mensagem)
-    }
+  async function excluirAtendimento() {
+    if (!atendimentoParaExcluir) return null
+    const mensagem = await removerAtendimento(atendimentoParaExcluir.id)
+    if (!mensagem) setAtendimentoParaExcluir(null)
+    return mensagem
   }
 
   if (loading) {
@@ -56,16 +55,20 @@ export default function DashboardPage() {
       </section>
 
       <SummaryCards records={atendimentos} period="history" />
-      {erroExclusao && <p className="form-error" role="alert">{erroExclusao}</p>}
       <AtendimentosTable
         records={atendimentos}
         period="history"
         onEditAttendance={(atendimento) => modalRef.current?.open(atendimento)}
         onDeleteAttendance={(atendimento) => {
-          void excluirAtendimento(atendimento.id, atendimento.cliente)
+          setAtendimentoParaExcluir(atendimento)
         }}
       />
       <AtendimentoModal ref={modalRef} onSave={atualizarAtendimento} />
+      <ConfirmDialog
+        cliente={atendimentoParaExcluir?.cliente ?? null}
+        onCancel={() => setAtendimentoParaExcluir(null)}
+        onConfirm={excluirAtendimento}
+      />
     </>
   )
 }

@@ -6,12 +6,12 @@ export default function AppLayout() {
     <main className="app-shell">
       <header className="topbar">
         <Link className="brand" to="/atendimentos" aria-label="Atende, início">
-          <span className="brand-mark">a</span> <span>atende<span className="brand-dot">.</span></span>
+          <span className="brand-mark">R</span> <span>Pedpharma<span className="brand-dot">.</span></span>
         </Link>
         <div className="topbar-caption">PAINEL DE ATENDIMENTO</div>
         <div className="profile" aria-label="Perfil do usuário">
-          <span className="profile-avatar">A</span>
-          <span className="profile-name">Atendimento</span>
+          <span className="profile-avatar">U</span>
+          <span className="profile-name">Usuário</span>
         </div>
       </header>
 
@@ -44,7 +44,7 @@ export default function AppLayout() {
 
         <div className="page-content">
           <Outlet />
-          <footer className="page-footer">ATENDE <span>·</span> GESTÃO DE ATENDIMENTOS</footer>
+          <footer className="page-footer">Pedpharma <span>·</span> GESTÃO DE ATENDIMENTOS</footer>
         </div>
       </div>
     </main>
