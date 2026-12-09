@@ -1,6 +1,16 @@
-import { forwardRef, useCallback, useEffect, useImperativeHandle, useState, type FormEvent } from 'react'
+import {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useState,
+  type FormEvent,
+} from 'react'
 import { localDateTime } from '../lib/format'
 import type { Atendimento } from '../types'
+import { useAtendimentos } from '../context/AtendimentosContext'
+import Combobox from './Combobox'
 import Select from './Select'
 
 type FormularioAtendimento = {
@@ -147,12 +157,24 @@ function horarioValido(valor: string) {
 
 const AtendimentoModal = forwardRef<AtendimentoModalRef, AtendimentoModalProps>(
   function AtendimentoModal({ onSave }, ref) {
+  const { atendimentos } = useAtendimentos()
   const [isOpen, setIsOpen] = useState(false)
   const [form, setForm] = useState<FormularioAtendimento>(novoFormulario)
   const [erro, setErro] = useState('')
   const [errosCampos, setErrosCampos] = useState<CamposInvalidos>({})
   const [editingId, setEditingId] = useState<number | null>(null)
   const [gravando, setGravando] = useState(false)
+  const atendentes = useMemo(
+    () => Array.from(
+      new Map(
+        atendimentos
+          .map((atendimento) => atendimento.atendente.trim())
+          .filter(Boolean)
+          .map((atendente) => [atendente.toLocaleLowerCase('pt-BR'), atendente]),
+      ).values(),
+    ).sort((a, b) => a.localeCompare(b, 'pt-BR', { sensitivity: 'base' })),
+    [atendimentos],
+  )
 
   const open = useCallback((atendimento?: Atendimento) => {
     setErro('')
@@ -208,7 +230,7 @@ const AtendimentoModal = forwardRef<AtendimentoModalRef, AtendimentoModalProps>(
   async function salvarAtendimento(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const novosErros: CamposInvalidos = {}
-    if (!form.filial) novosErros.filial = 'Selecione uma filial.'
+    
     if (!horarioValido(form.horario)) {
       novosErros.horario = 'Informe um horário válido entre 00:00 e 23:59.'
     }
@@ -325,13 +347,14 @@ const AtendimentoModal = forwardRef<AtendimentoModalRef, AtendimentoModalProps>(
 
             
             <label className="form-field">
-              <span id="filial-label">filiais <b>*</b></span>
-              <Select
+              <span id="filial-label">Filiais <b>*</b></span>
+              <Combobox
                 aria-describedby={errosCampos.filial ? 'filial-error' : undefined}
                 aria-labelledby="filial-label"
                 invalid={Boolean(errosCampos.filial)}
                 onChange={(valor) => atualizarCampo('filial', valor)}
                 options={filiais.map((filial) => ({ value: filial, label: filial }))}
+                placeholder="Selecione ou digite para buscar"
                 value={form.filial}
               />
               {errosCampos.filial && (
@@ -390,22 +413,26 @@ const AtendimentoModal = forwardRef<AtendimentoModalRef, AtendimentoModalProps>(
 
             <label className="form-field">
               <span id="motivo-label">Motivo do contato <b>*</b></span>
-              <Select
+              <Combobox
                 aria-describedby={errosCampos.motivo ? 'motivo-error' : undefined}
                 aria-labelledby="motivo-label"
                 invalid={Boolean(errosCampos.motivo)}
                 onChange={(valor) => atualizarCampo('motivo', valor)}
                 options={motivos.map((motivo) => ({ value: motivo, label: motivo }))}
                 value={form.motivo}
+                placeholder="Selecione ou digite para buscar"
               />
               {errosCampos.motivo && (
                 <p className="field-error" id="motivo-error" role="alert">{errosCampos.motivo}</p>
               )}
             </label>
             <label className="form-field">
-              <span>Quem atendeu <b>*</b></span>
-              <input
-                onChange={(event) => atualizarCampo('atendente', event.target.value)}
+              <span id="atendente-label">Quem atendeu <b>*</b></span>
+              <Combobox
+                aria-labelledby="atendente-label"
+                allowCustom
+                onChange={(valor) => atualizarCampo('atendente', valor)}
+                options={atendentes.map((atendente) => ({ value: atendente, label: atendente }))}
                 placeholder="Nome do atendente"
                 required
                 value={form.atendente}

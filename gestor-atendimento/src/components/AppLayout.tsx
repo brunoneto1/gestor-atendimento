@@ -44,7 +44,7 @@ export default function AppLayout() {
 
         <div className="page-content">
           <Outlet />
-          <footer className="page-footer">Pedpharma <span>·</span> GESTÃO DE ATENDIMENTOS</footer>
+          <footer className="page-footer">Pedpharma <span>·</span> Gestão de Atendimentos</footer>
         </div>
       </div>
     </main>
