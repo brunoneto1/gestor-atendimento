@@ -155,6 +155,17 @@ function horarioValido(valor: string) {
   return /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(valor)
 }
 
+function formatarTelefone(valor: string) {
+  const digitos = valor.replace(/\D/g, '').slice(0, 11)
+  if (!digitos) return ''
+  if (digitos.length <= 2) return `(${digitos}`
+
+  const ddd = digitos.slice(0, 2)
+  const numero = digitos.slice(2)
+  if (numero.length <= 5) return `(${ddd}) ${numero}`
+  return `(${ddd}) ${numero.slice(0, 5)}-${numero.slice(5)}`
+}
+
 const AtendimentoModal = forwardRef<AtendimentoModalRef, AtendimentoModalProps>(
   function AtendimentoModal({ onSave }, ref) {
   const { atendimentos } = useAtendimentos()
@@ -183,7 +194,7 @@ const AtendimentoModal = forwardRef<AtendimentoModalRef, AtendimentoModalProps>(
       setEditingId(atendimento.id)
       setForm({
         cliente: atendimento.cliente,
-        telefone: atendimento.telefone,
+        telefone: formatarTelefone(atendimento.telefone),
         filial: atendimento.filial,
         data: atendimento.data,
         horario: atendimento.horario,
@@ -337,8 +348,10 @@ const AtendimentoModal = forwardRef<AtendimentoModalRef, AtendimentoModalProps>(
               <span>Telefone / WhatsApp</span>
               <input
                 autoComplete="tel"
-                onChange={(event) => atualizarCampo('telefone', event.target.value)}
-                placeholder="(00) 00000-0000"
+                inputMode="numeric"
+                maxLength={15}
+                onChange={(event) => atualizarCampo('telefone', formatarTelefone(event.target.value))}
+                placeholder="(00) 99999-9999"
                 type="tel"
                 value={form.telefone}
               />
@@ -347,7 +360,7 @@ const AtendimentoModal = forwardRef<AtendimentoModalRef, AtendimentoModalProps>(
 
             
             <label className="form-field">
-              <span id="filial-label">Filiais <b>*</b></span>
+              <span id="filial-label">Filiais <b></b></span>
               <Combobox
                 aria-describedby={errosCampos.filial ? 'filial-error' : undefined}
                 aria-labelledby="filial-label"
