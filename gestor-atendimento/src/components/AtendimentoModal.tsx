@@ -156,14 +156,14 @@ function horarioValido(valor: string) {
 }
 
 function formatarTelefone(valor: string) {
-  const digitos = valor.replace(/\D/g, '').slice(0, 11)
+  const digitos = valor.replace(/\D/g, '').slice(0, 10)
   if (!digitos) return ''
   if (digitos.length <= 2) return `(${digitos}`
 
   const ddd = digitos.slice(0, 2)
   const numero = digitos.slice(2)
-  if (numero.length <= 5) return `(${ddd}) ${numero}`
-  return `(${ddd}) ${numero.slice(0, 5)}-${numero.slice(5)}`
+  if (numero.length <= 4) return `(${ddd}) ${numero}`
+  return `(${ddd}) ${numero.slice(0, 4)}-${numero.slice(4)}`
 }
 
 const AtendimentoModal = forwardRef<AtendimentoModalRef, AtendimentoModalProps>(
@@ -349,9 +349,9 @@ const AtendimentoModal = forwardRef<AtendimentoModalRef, AtendimentoModalProps>(
               <input
                 autoComplete="tel"
                 inputMode="numeric"
-                maxLength={15}
+                maxLength={14}
                 onChange={(event) => atualizarCampo('telefone', formatarTelefone(event.target.value))}
-                placeholder="(00) 99999-9999"
+                placeholder="(00) 0000-0000"
                 type="tel"
                 value={form.telefone}
               />

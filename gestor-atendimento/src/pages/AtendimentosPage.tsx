@@ -43,7 +43,7 @@ export default function AtendimentosPage() {
     <>
       <section className="page-heading">
         <div>
-          <p className="eyebrow">ATENDIMENTOS DO DIA</p>
+          <p className="eyebrow"></p>
           <h1>Atendimentos de hoje</h1>
           <p className="page-description">Acompanhe os contatos registrados hoje.</p>
         </div>

@@ -23,7 +23,7 @@ export default function AppLayout() {
     <main className="app-shell">
       <header className="topbar">
         <Link className="brand" to="/atendimentos" aria-label="Atende, início">
-          <span className="brand-mark">R</span> <span>Pedpharma<span className="brand-dot">.</span></span>
+          <span className="brand-mark">P</span> <span>Pedpharma<span className="brand-dot"></span></span>
         </Link>
         <div className="topbar-caption">PAINEL DE ATENDIMENTO</div>
         <div className="profile" aria-label="Perfil do usuário">
