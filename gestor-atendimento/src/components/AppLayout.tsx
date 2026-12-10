@@ -1,7 +1,24 @@
+import { useState } from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 import '../App.css'
 
 export default function AppLayout() {
+  const { session, signOut } = useAuth()
+  const [signingOut, setSigningOut] = useState(false)
+  const [signOutError, setSignOutError] = useState('')
+
+  async function handleSignOut() {
+    setSigningOut(true)
+    setSignOutError('')
+    try {
+      const error = await signOut()
+      if (error) setSignOutError(error)
+    } finally {
+      setSigningOut(false)
+    }
+  }
+
   return (
     <main className="app-shell">
       <header className="topbar">
@@ -10,8 +27,19 @@ export default function AppLayout() {
         </Link>
         <div className="topbar-caption">PAINEL DE ATENDIMENTO</div>
         <div className="profile" aria-label="Perfil do usuário">
-          <span className="profile-avatar">U</span>
-          <span className="profile-name">Usuário</span>
+          <span aria-hidden="true" className="profile-avatar">
+            {session?.user.email?.[0]?.toLocaleUpperCase() ?? 'U'}
+          </span>
+          <span className="profile-name">{session?.user.email ?? 'Usuário'}</span>
+          <button
+            aria-label="Sair da conta"
+            className="logout-button"
+            disabled={signingOut}
+            onClick={() => void handleSignOut()}
+            type="button"
+          >
+            {signingOut ? 'Saindo…' : 'Sair'}
+          </button>
         </div>
       </header>
 
@@ -43,6 +71,7 @@ export default function AppLayout() {
         </aside>
 
         <div className="page-content">
+          {signOutError && <p className="auth-inline-error" role="alert">{signOutError}</p>}
           <Outlet />
           <footer className="page-footer">Pedpharma <span>·</span> Gestão de Atendimentos</footer>
         </div>
