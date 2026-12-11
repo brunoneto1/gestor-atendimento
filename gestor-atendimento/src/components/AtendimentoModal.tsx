@@ -11,6 +11,7 @@ import { localDateTime } from '../lib/format'
 import type { Atendimento } from '../types'
 import { useAtendimentos } from '../context/AtendimentosContext'
 import Combobox from './Combobox'
+import DatePicker from './DatePicker'
 import Select from './Select'
 
 type FormularioAtendimento = {
@@ -27,7 +28,7 @@ type FormularioAtendimento = {
   observacoes: string
 }
 
-type CamposInvalidos = Partial<Record<'filial' | 'horario' | 'motivo', string>>
+type CamposInvalidos = Partial<Record<'filial' | 'data' | 'horario' | 'motivo', string>>
 
 export type AtendimentoModalRef = {
   open: (atendimento?: Atendimento) => void
@@ -229,7 +230,7 @@ const AtendimentoModal = forwardRef<AtendimentoModalRef, AtendimentoModalProps>(
 
   function atualizarCampo(campo: keyof FormularioAtendimento, valor: string) {
     setForm((atual) => ({ ...atual, [campo]: valor }))
-    if (campo === 'filial' || campo === 'horario' || campo === 'motivo') {
+    if (campo === 'filial' || campo === 'data' || campo === 'horario' || campo === 'motivo') {
       setErrosCampos((atuais) => {
         const atuaisSemErro = { ...atuais }
         delete atuaisSemErro[campo]
@@ -241,7 +242,7 @@ const AtendimentoModal = forwardRef<AtendimentoModalRef, AtendimentoModalProps>(
   async function salvarAtendimento(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const novosErros: CamposInvalidos = {}
-    
+    if (!form.data) novosErros.data = 'Informe a data do atendimento.'
     if (!horarioValido(form.horario)) {
       novosErros.horario = 'Informe um horário válido entre 00:00 e 23:59.'
     }
@@ -382,13 +383,20 @@ const AtendimentoModal = forwardRef<AtendimentoModalRef, AtendimentoModalProps>(
           <div className="form-section-title">Detalhes do atendimento</div>
           <div className="form-grid form-grid-three">
             <label className="form-field">
-              <span>Data <b>*</b></span>
-              <input
-                onChange={(event) => atualizarCampo('data', event.target.value)}
+              <span id="data-label">Data <b>*</b></span>
+              <DatePicker
+                aria-describedby={errosCampos.data ? 'data-error' : undefined}
+                aria-labelledby="data-label"
+                id="data"
+                invalid={Boolean(errosCampos.data)}
+                label="data do atendimento"
+                onChange={(valor) => atualizarCampo('data', valor)}
                 required
-                type="date"
                 value={form.data}
               />
+              {errosCampos.data && (
+                <p className="field-error" id="data-error" role="alert">{errosCampos.data}</p>
+              )}
             </label>
             <label className="form-field">
               <span>Horário <b>*</b></span>

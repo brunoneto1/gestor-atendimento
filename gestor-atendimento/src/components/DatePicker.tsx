@@ -7,6 +7,11 @@ type DatePickerProps = {
   label: string
   min?: string
   max?: string
+  invalid?: boolean
+  required?: boolean
+  id?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
 }
 
 type PopupPosition = CSSProperties & {
@@ -37,7 +42,18 @@ function sameMonth(first: Date, second: Date) {
   return first.getFullYear() === second.getFullYear() && first.getMonth() === second.getMonth()
 }
 
-export default function DatePicker({ value, onChange, label, min, max }: DatePickerProps) {
+export default function DatePicker({
+  value,
+  onChange,
+  label,
+  min,
+  max,
+  invalid = false,
+  required = false,
+  id,
+  'aria-labelledby': ariaLabelledBy,
+  'aria-describedby': ariaDescribedBy,
+}: DatePickerProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [visibleMonth, setVisibleMonth] = useState(() => startOfMonth(parseDate(value) ?? new Date()))
   const [activeDate, setActiveDate] = useState(value || toIsoDate(new Date()))
@@ -232,12 +248,19 @@ export default function DatePicker({ value, onChange, label, min, max }: DatePic
     <div className="date-picker">
       <button
         aria-controls={popupId}
+        aria-describedby={ariaDescribedBy}
         aria-expanded={isOpen}
         aria-haspopup="dialog"
-        aria-label={value ? `${label}: ${new Intl.DateTimeFormat('pt-BR').format(
-          parseDate(value) ?? new Date(),
-        )}` : `Selecionar ${label.toLocaleLowerCase('pt-BR')}`}
+        aria-invalid={invalid || undefined}
+        aria-labelledby={ariaLabelledBy}
+        aria-label={ariaLabelledBy ? undefined : value
+          ? `${label}: ${new Intl.DateTimeFormat('pt-BR').format(
+            parseDate(value) ?? new Date(),
+          )}`
+          : `Selecionar ${label.toLocaleLowerCase('pt-BR')}`}
+        aria-required={required || undefined}
         className="date-picker-trigger"
+        id={id}
         onClick={() => {
           if (isOpen) {
             setIsOpen(false)
