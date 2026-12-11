@@ -166,7 +166,7 @@ export default function AtendimentosTable({
                       <span className="customer-phone">{atendimento.telefone}</span>
                     )}
                     {atendimento.filial && (
-                      <span className="customer-phone">Filial {atendimento.filial}</span>
+                      <span className="customer-phone">{atendimento.filial}</span>
                     )}
                     {!atendimento.telefone && !atendimento.filial && (
                       <span className="customer-phone">—</span>
