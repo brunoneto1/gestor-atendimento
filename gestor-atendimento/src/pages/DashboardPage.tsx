@@ -4,6 +4,7 @@ import AtendimentoModal, { type AtendimentoModalRef } from '../components/Atendi
 import Combobox from '../components/Combobox'
 import ConfirmDialog from '../components/ConfirmDialog'
 import DatePicker from '../components/DatePicker'
+import { DownloadIcon } from '../components/Icons'
 import Select from '../components/Select'
 import SummaryCards from '../components/SummaryCards'
 import {
@@ -14,6 +15,8 @@ import {
   listarOpcoesMotivo,
   type Filtros,
 } from '../lib/filtrarAtendimentos'
+import { localDateTime } from '../lib/format'
+import { exportarAtendimentosXlsx } from '../lib/exportarExcel'
 import type { Atendimento } from '../types'
 import { useAtendimentos } from '../context/AtendimentosContext'
 
@@ -38,6 +41,8 @@ export default function DashboardPage() {
   const modalRef = useRef<AtendimentoModalRef>(null)
   const [atendimentoParaExcluir, setAtendimentoParaExcluir] = useState<Atendimento | null>(null)
   const [filtros, setFiltros] = useState<Filtros>(filtrosVazios)
+  const [exportando, setExportando] = useState(false)
+  const [erroExportacao, setErroExportacao] = useState('')
   const atendimentosFiltrados = useMemo(
     () => filtrarAtendimentos(atendimentos, filtros),
     [atendimentos, filtros],
@@ -68,6 +73,24 @@ export default function DashboardPage() {
 
   function atualizarFiltro(campo: keyof Filtros, valor: string) {
     setFiltros((atuais) => ({ ...atuais, [campo]: valor }))
+  }
+
+  async function exportarListaFiltrada() {
+    setErroExportacao('')
+    setExportando(true)
+
+    try {
+      await exportarAtendimentosXlsx(
+        atendimentosFiltrados,
+        `atendimentos_${localDateTime().data}.xlsx`,
+      )
+    } catch (error) {
+      setErroExportacao(
+        error instanceof Error ? error.message : 'Não foi possível gerar o arquivo Excel.',
+      )
+    } finally {
+      setExportando(false)
+    }
   }
 
   async function excluirAtendimento() {
@@ -171,6 +194,19 @@ export default function DashboardPage() {
           >
             Limpar filtros
           </button>
+        )}
+        <button
+          aria-busy={exportando}
+          className="secondary-button dashboard-export-button"
+          disabled={atendimentosFiltrados.length === 0 || exportando}
+          onClick={() => void exportarListaFiltrada()}
+          type="button"
+        >
+          {exportando ? null : <DownloadIcon />}
+          {exportando ? 'Gerando…' : 'Exportar Excel'}
+        </button>
+        {erroExportacao && (
+          <p className="dashboard-export-error" role="alert">{erroExportacao}</p>
         )}
       </section>
       {intervaloInvertido && (
