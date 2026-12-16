@@ -4,10 +4,20 @@ import type { Atendimento } from '../types'
 type SummaryCardsProps = {
   records: Atendimento[]
   period: 'today' | 'history'
+  filtersActive?: boolean
 }
 
-export default function SummaryCards({ records, period }: SummaryCardsProps) {
+export default function SummaryCards({
+  records,
+  period,
+  filtersActive = false,
+}: SummaryCardsProps) {
   const history = period === 'history'
+  const footnote = history ? (filtersActive ? 'no filtro aplicado' : 'no histórico') : null
+  const totalCentavos = records.reduce(
+    (total, item) => total + Math.round(item.valor * 100),
+    0,
+  )
 
   return (
     <section
@@ -20,21 +30,21 @@ export default function SummaryCards({ records, period }: SummaryCardsProps) {
         </span>
         <strong>{records.length}</strong>
         <span className="summary-footnote">
-          {history ? 'no histórico' : 'registrados hoje'}
+          {history ? footnote : 'registrados hoje'}
         </span>
       </article>
       <article className="summary-card">
         <span className="summary-label">Vendas realizadas</span>
         <strong>{records.filter((item) => item.venda).length}</strong>
-        <span className="summary-footnote">{history ? 'no histórico' : 'hoje'}</span>
+        <span className="summary-footnote">{history ? footnote : 'hoje'}</span>
       </article>
       <article className="summary-card summary-card-highlight">
         <span className="summary-label">Valor em vendas</span>
         <strong>
-          {formatCurrency(records.reduce((total, item) => total + item.valor, 0))}
+          {formatCurrency(totalCentavos / 100)}
         </strong>
         <span className="summary-footnote">
-          {history ? 'valor total registrado' : 'valor vendido hoje'}
+          {history ? footnote : 'valor vendido hoje'}
         </span>
       </article>
     </section>

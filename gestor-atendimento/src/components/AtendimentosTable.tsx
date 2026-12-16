@@ -12,6 +12,10 @@ type AtendimentosTableProps = {
   onNewAttendance?: () => void
   onEditAttendance?: (atendimento: Atendimento) => void
   onDeleteAttendance?: (atendimento: Atendimento) => void
+  showSearch?: boolean
+  showHistoryFilters?: boolean
+  emptyMessage?: string
+  onClearFilters?: () => void
 }
 
 export default function AtendimentosTable({
@@ -20,6 +24,10 @@ export default function AtendimentosTable({
   onNewAttendance,
   onEditAttendance,
   onDeleteAttendance,
+  showSearch = true,
+  showHistoryFilters = true,
+  emptyMessage,
+  onClearFilters,
 }: AtendimentosTableProps) {
   const [busca, setBusca] = useState('')
   const [dataInicial, setDataInicial] = useState('')
@@ -27,13 +35,14 @@ export default function AtendimentosTable({
   const [pagina, setPagina] = useState(1)
   const history = period === 'history'
   const showActions = Boolean(onEditAttendance && onDeleteAttendance)
+  const showLocalFilters = history && showHistoryFilters
   const termo = busca.trim().toLocaleLowerCase('pt-BR')
   const filtrados = records.filter((atendimento) => {
     return (
-      (!dataInicial || atendimento.data >= dataInicial) &&
-      (!dataFinal || atendimento.data <= dataFinal) &&
+      (!showLocalFilters || !dataInicial || atendimento.data >= dataInicial) &&
+      (!showLocalFilters || !dataFinal || atendimento.data <= dataFinal) &&
       (
-        !termo ||
+        (!showSearch || !termo) ||
         atendimento.cliente.toLocaleLowerCase('pt-BR').includes(termo) ||
         atendimento.telefone.includes(termo) ||
         atendimento.filial.toLocaleLowerCase('pt-BR').includes(termo) ||
@@ -48,7 +57,10 @@ export default function AtendimentosTable({
   const registrosDaPagina = history
     ? filtrados.slice(inicioPagina, inicioPagina + HISTORY_PAGE_SIZE)
     : filtrados
-  const temFiltros = Boolean(termo || dataInicial || dataFinal)
+  const temFiltros = Boolean(
+    (showSearch && termo) ||
+    (showLocalFilters && (dataInicial || dataFinal)),
+  )
 
   function limparFiltros() {
     setBusca('')
@@ -68,21 +80,23 @@ export default function AtendimentosTable({
               : 'Lista dos atendimentos realizados na data de hoje.'}
           </p>
         </div>
-        <label className="search-field">
-          <SearchIcon />
-          <input
-            aria-label="Buscar atendimentos"
-            placeholder="Buscar cliente ou atendente"
-            value={busca}
-            onChange={(event) => {
-              setBusca(event.target.value)
-              setPagina(1)
-            }}
-          />
-        </label>
+        {showSearch && (
+          <label className="search-field">
+            <SearchIcon />
+            <input
+              aria-label="Buscar atendimentos"
+              placeholder="Buscar cliente ou atendente"
+              value={busca}
+              onChange={(event) => {
+                setBusca(event.target.value)
+                setPagina(1)
+              }}
+            />
+          </label>
+        )}
       </div>
 
-      {history && (
+      {showLocalFilters && (
         <div className="records-filters">
           <div className="records-date-field">
             <span>Data inicial</span>
@@ -118,20 +132,27 @@ export default function AtendimentosTable({
 
       {filtrados.length === 0 ? (
         <div className="empty-state">
-          <div className="empty-icon">{temFiltros ? <SearchIcon /> : <PlusIcon />}</div>
+          <div className="empty-icon">
+            {emptyMessage || temFiltros ? <SearchIcon /> : <PlusIcon />}
+          </div>
           <h3>
-            {temFiltros
+            {emptyMessage ?? (temFiltros
               ? 'Nenhum resultado encontrado'
-              : 'Nenhum atendimento por aqui'}
+              : 'Nenhum atendimento por aqui')}
           </h3>
           <p>
-            {temFiltros
+            {emptyMessage || temFiltros
               ? 'Tente buscar por outro nome, telefone ou motivo.'
               : history
                 ? 'Os atendimentos registrados aparecerão aqui.'
                 : 'Registre um atendimento para começar a acompanhar o dia.'}
           </p>
-          {temFiltros && !history && (
+          {(temFiltros || emptyMessage) && onClearFilters && (
+            <button className="secondary-button" onClick={onClearFilters} type="button">
+              Limpar filtros
+            </button>
+          )}
+          {temFiltros && !history && !onClearFilters && (
             <button className="secondary-button" onClick={limparFiltros} type="button">
               Limpar filtros
             </button>

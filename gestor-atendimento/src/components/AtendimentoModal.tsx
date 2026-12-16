@@ -8,6 +8,7 @@ import {
   type FormEvent,
 } from 'react'
 import { localDateTime } from '../lib/format'
+import { MOTIVOS_ATENDIMENTO } from '../lib/atendimentoOptions'
 import type { Atendimento } from '../types'
 import { useAtendimentos } from '../context/AtendimentosContext'
 import Combobox from './Combobox'
@@ -38,19 +39,6 @@ type AtendimentoModalProps = {
   onSave: (atendimento: Atendimento) => Promise<string | null>
 }
 
-const motivos = [
-  'Dúvida',
-  'Venda',
-  'Troca ou devolução',
-  'Cancelamento',
-  'Reclamação',
-  'Outro',
-  'teste',
-  'Orçamento',
-  'Vaga de emprego',
-  
-
-]
 const filiais = [
     'FILIAL - 01 (CENTRO CG I)',
     'FILIAL - 02 (HIPER)',
@@ -127,6 +115,7 @@ const filiais = [
     'FILIAL - 83 (TORITAMA)',
     'FILIAL - 84 (SANTA CRUZ II)',
     'FILIAL - 997 (CENTRO)',
+    
     'Pedpharma (app)',
     'Pedepharma (site)',
 ];
@@ -439,7 +428,7 @@ const AtendimentoModal = forwardRef<AtendimentoModalRef, AtendimentoModalProps>(
                 aria-labelledby="motivo-label"
                 invalid={Boolean(errosCampos.motivo)}
                 onChange={(valor) => atualizarCampo('motivo', valor)}
-                options={motivos.map((motivo) => ({ value: motivo, label: motivo }))}
+                options={MOTIVOS_ATENDIMENTO.map((motivo) => ({ value: motivo, label: motivo }))}
                 value={form.motivo}
                 placeholder="Selecione ou digite para buscar"
               />
