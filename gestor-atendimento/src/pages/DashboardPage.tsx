@@ -188,47 +188,45 @@ export default function DashboardPage() {
             />
           </span>
         </label>
-        <div className="dashboard-period-group">
-          <div className="dashboard-period-fields">
-            <div className="dashboard-filter-field">
-              <span id="filtro-data-inicial-label">Data inicial</span>
-              <DatePicker
-                aria-labelledby="filtro-data-inicial-label"
-                label="data inicial"
-                onChange={(valor) => atualizarFiltro('dataInicial', valor)}
-                value={filtros.dataInicial}
-              />
-            </div>
-            <div className="dashboard-filter-field">
-              <span id="filtro-data-final-label">Data final</span>
-              <DatePicker
-                aria-labelledby="filtro-data-final-label"
-                label="data final"
-                onChange={(valor) => atualizarFiltro('dataFinal', valor)}
-                value={filtros.dataFinal}
-              />
-            </div>
+        <div className="dashboard-period-fields">
+          <div className="dashboard-filter-field">
+            <span id="filtro-data-inicial-label">Data inicial</span>
+            <DatePicker
+              aria-labelledby="filtro-data-inicial-label"
+              label="data inicial"
+              onChange={(valor) => atualizarFiltro('dataInicial', valor)}
+              value={filtros.dataInicial}
+            />
           </div>
-          <div aria-label="Atalhos de período" className="dashboard-period-chips">
-            {atalhosPeriodo.map(({ label, periodo }) => {
-              const selecionado = coincidePeriodo(filtros, periodo)
-              return (
-                <button
-                  aria-pressed={selecionado}
-                  className={`dashboard-period-chip${selecionado ? ' dashboard-period-chip-active' : ''}`}
-                  key={label}
-                  onClick={() => setFiltros((atuais) => ({
-                    ...atuais,
-                    dataInicial: periodo?.dataInicial ?? '',
-                    dataFinal: periodo?.dataFinal ?? '',
-                  }))}
-                  type="button"
-                >
-                  {label}
-                </button>
-              )
-            })}
+          <div className="dashboard-filter-field">
+            <span id="filtro-data-final-label">Data final</span>
+            <DatePicker
+              aria-labelledby="filtro-data-final-label"
+              label="data final"
+              onChange={(valor) => atualizarFiltro('dataFinal', valor)}
+              value={filtros.dataFinal}
+            />
           </div>
+        </div>
+        <div aria-label="Atalhos de período" className="dashboard-period-chips">
+          {atalhosPeriodo.map(({ label, periodo }) => {
+            const selecionado = coincidePeriodo(filtros, periodo)
+            return (
+              <button
+                aria-pressed={selecionado}
+                className={`dashboard-period-chip${selecionado ? ' dashboard-period-chip-active' : ''}`}
+                key={label}
+                onClick={() => setFiltros((atuais) => ({
+                  ...atuais,
+                  dataInicial: periodo?.dataInicial ?? '',
+                  dataFinal: periodo?.dataFinal ?? '',
+                }))}
+                type="button"
+              >
+                {label}
+              </button>
+            )
+          })}
         </div>
         <div className="dashboard-filter-field">
           <span id="filtro-filial-label">Filial</span>
