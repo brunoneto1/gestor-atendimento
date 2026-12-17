@@ -5,15 +5,19 @@ type SummaryCardsProps = {
   records: Atendimento[]
   period: 'today' | 'history'
   filtersActive?: boolean
+  periodDescription?: string
 }
 
 export default function SummaryCards({
   records,
   period,
   filtersActive = false,
+  periodDescription,
 }: SummaryCardsProps) {
   const history = period === 'history'
-  const footnote = history ? (filtersActive ? 'no filtro aplicado' : 'no histórico') : null
+  const footnote = history
+    ? periodDescription ?? (filtersActive ? 'no filtro aplicado' : 'no histórico')
+    : null
   const totalCentavos = records.reduce(
     (total, item) => total + Math.round(item.valor * 100),
     0,

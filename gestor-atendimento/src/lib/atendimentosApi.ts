@@ -3,6 +3,11 @@ import { supabase, type AtendimentoRow } from './supabase'
 
 const TAMANHO_BLOCO = 1000
 
+export type PeriodoAtendimentos = {
+  dataInicial?: string
+  dataFinal?: string
+}
+
 function mapearAtendimento(row: AtendimentoRow): Atendimento {
   return {
     id: row.id,
@@ -36,10 +41,21 @@ function mapearDados(atendimento: Atendimento) {
   }
 }
 
-export async function listarAtendimentos(): Promise<Atendimento[]> {
-  const primeiraResposta = await supabase
+export async function listarAtendimentos(
+  periodo?: PeriodoAtendimentos,
+): Promise<Atendimento[]> {
+  let primeiraConsulta = supabase
     .from('atendimentos')
     .select('*', { count: 'exact' })
+
+  if (periodo?.dataInicial) {
+    primeiraConsulta = primeiraConsulta.gte('data', periodo.dataInicial)
+  }
+  if (periodo?.dataFinal) {
+    primeiraConsulta = primeiraConsulta.lte('data', periodo.dataFinal)
+  }
+
+  const primeiraResposta = await primeiraConsulta
     .order('data', { ascending: false })
     .order('horario', { ascending: false })
     .order('id', { ascending: false })
@@ -63,9 +79,18 @@ export async function listarAtendimentos(): Promise<Atendimento[]> {
 
   while (atendimentos.length < primeiraResposta.count && blocosCarregados < 100) {
     const inicio = atendimentos.length
-    const { data, error } = await supabase
+    let consulta = supabase
       .from('atendimentos')
       .select('*')
+
+    if (periodo?.dataInicial) {
+      consulta = consulta.gte('data', periodo.dataInicial)
+    }
+    if (periodo?.dataFinal) {
+      consulta = consulta.lte('data', periodo.dataFinal)
+    }
+
+    const { data, error } = await consulta
       .order('data', { ascending: false })
       .order('horario', { ascending: false })
       .order('id', { ascending: false })

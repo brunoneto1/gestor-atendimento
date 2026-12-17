@@ -5,7 +5,6 @@ export const MOTIVOS_ATENDIMENTO = [
   'Cancelamento',
   'Reclamação',
   'Outro',
-  'teste',
   'Orçamento',
   'Vaga de emprego',
 ]

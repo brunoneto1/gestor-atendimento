@@ -1,17 +1,26 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react'
 import {
   atualizarAtendimento as atualizarAtendimentoNaApi,
   criarAtendimento,
   excluirAtendimento,
   listarAtendimentos,
+  type PeriodoAtendimentos,
 } from '../lib/atendimentosApi'
 import type { Atendimento } from '../types'
 
 type AtendimentosContextValue = {
   atendimentos: Atendimento[]
+  periodoCarregado: PeriodoAtendimentos | null
   loading: boolean
   erro: string | null
-  carregarAtendimentos: () => Promise<void>
+  carregarPeriodo: (periodo: PeriodoAtendimentos, atrasoMs?: number) => Promise<void>
   adicionarAtendimento: (atendimento: Atendimento) => Promise<string | null>
   atualizarAtendimento: (atendimento: Atendimento) => Promise<string | null>
   removerAtendimento: (id: number) => Promise<string | null>
@@ -23,49 +32,67 @@ function mensagemDoErro(error: unknown, fallback: string) {
   return error instanceof Error ? error.message : fallback
 }
 
+function pertenceAoPeriodo(atendimento: Atendimento, periodo: PeriodoAtendimentos) {
+  return (!periodo.dataInicial || atendimento.data >= periodo.dataInicial) &&
+    (!periodo.dataFinal || atendimento.data <= periodo.dataFinal)
+}
+
 export function AtendimentosProvider({ children }: { children: ReactNode }) {
   const [atendimentos, setAtendimentos] = useState<Atendimento[]>([])
   const [loading, setLoading] = useState(true)
   const [erro, setErro] = useState<string | null>(null)
+  const [periodoCarregado, setPeriodoCarregado] = useState<PeriodoAtendimentos | null>(null)
+  const periodoCarregadoRef = useRef<PeriodoAtendimentos | null>(null)
+  const requisicaoAtual = useRef(0)
 
-  const carregarAtendimentos = useCallback(async () => {
+  const carregarPeriodo = useCallback(async (
+    periodo: PeriodoAtendimentos,
+    atrasoMs = 0,
+  ) => {
+    const requisicao = ++requisicaoAtual.current
+    const periodoRequisitado = { ...periodo }
+
+    if (
+      periodoRequisitado.dataInicial &&
+      periodoRequisitado.dataFinal &&
+      periodoRequisitado.dataInicial > periodoRequisitado.dataFinal
+    ) {
+      setLoading(false)
+      setErro(null)
+      return
+    }
+
     setLoading(true)
     setErro(null)
 
-    try {
-      setAtendimentos(await listarAtendimentos())
-    } catch (error) {
-      setErro(mensagemDoErro(error, 'Não foi possível carregar os atendimentos.'))
-    } finally {
-      setLoading(false)
+    if (atrasoMs > 0) {
+      await new Promise<void>((resolve) => window.setTimeout(resolve, atrasoMs))
     }
-  }, [])
+    if (requisicao !== requisicaoAtual.current) return
 
-  useEffect(() => {
-    let ativo = true
-
-    void listarAtendimentos()
-      .then((dados) => {
-        if (ativo) setAtendimentos(dados)
-      })
-      .catch((error: unknown) => {
-        if (ativo) {
-          setErro(mensagemDoErro(error, 'Não foi possível carregar os atendimentos.'))
-        }
-      })
-      .finally(() => {
-        if (ativo) setLoading(false)
-      })
-
-    return () => {
-      ativo = false
+    try {
+      const dados = await listarAtendimentos(periodoRequisitado)
+      if (requisicao === requisicaoAtual.current) {
+        periodoCarregadoRef.current = periodoRequisitado
+        setPeriodoCarregado(periodoRequisitado)
+        setAtendimentos(dados)
+      }
+    } catch (error) {
+      if (requisicao === requisicaoAtual.current) {
+        setErro(mensagemDoErro(error, 'Não foi possível carregar os atendimentos.'))
+      }
+    } finally {
+      if (requisicao === requisicaoAtual.current) setLoading(false)
     }
   }, [])
 
   const adicionarAtendimento = useCallback(async (atendimento: Atendimento) => {
     try {
       const criado = await criarAtendimento(atendimento)
-      setAtendimentos((anteriores) => [criado, ...anteriores])
+      const periodo = periodoCarregadoRef.current
+      if (periodo && pertenceAoPeriodo(criado, periodo)) {
+        setAtendimentos((anteriores) => [criado, ...anteriores])
+      }
       return null
     } catch (error) {
       return mensagemDoErro(error, 'Não foi possível salvar o atendimento.')
@@ -75,9 +102,16 @@ export function AtendimentosProvider({ children }: { children: ReactNode }) {
   const atualizarAtendimento = useCallback(async (atendimento: Atendimento) => {
     try {
       const atualizado = await atualizarAtendimentoNaApi(atendimento)
-      setAtendimentos((anteriores) =>
-        anteriores.map((anterior) => anterior.id === atualizado.id ? atualizado : anterior),
-      )
+      const periodo = periodoCarregadoRef.current
+      setAtendimentos((anteriores) => {
+        if (!periodo || !anteriores.some((anterior) => anterior.id === atualizado.id)) {
+          return anteriores
+        }
+
+        return pertenceAoPeriodo(atualizado, periodo)
+          ? anteriores.map((anterior) => anterior.id === atualizado.id ? atualizado : anterior)
+          : anteriores.filter((anterior) => anterior.id !== atualizado.id)
+      })
       return null
     } catch (error) {
       return mensagemDoErro(error, 'Não foi possível atualizar o atendimento.')
@@ -98,9 +132,10 @@ export function AtendimentosProvider({ children }: { children: ReactNode }) {
     <AtendimentosContext.Provider
       value={{
         atendimentos,
+        periodoCarregado,
         loading,
         erro,
-        carregarAtendimentos,
+        carregarPeriodo,
         adicionarAtendimento,
         atualizarAtendimento,
         removerAtendimento,

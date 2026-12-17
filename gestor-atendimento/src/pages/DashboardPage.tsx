@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import AtendimentosTable from '../components/AtendimentosTable'
 import AtendimentoModal, { type AtendimentoModalRef } from '../components/AtendimentoModal'
 import Combobox from '../components/Combobox'
@@ -16,17 +16,65 @@ import {
   type Filtros,
 } from '../lib/filtrarAtendimentos'
 import { localDateTime } from '../lib/format'
+import {
+  periodoMesAtual,
+  periodoMesAnterior,
+  periodoUltimosDias,
+  type Periodo,
+} from '../lib/periodos'
 import { exportarAtendimentosXlsx } from '../lib/exportarExcel'
 import type { Atendimento } from '../types'
 import { useAtendimentos } from '../context/AtendimentosContext'
 
-const filtrosVazios: Filtros = {
-  busca: '',
-  dataInicial: '',
-  dataFinal: '',
-  filial: '',
-  atendente: '',
-  motivo: '',
+function criarFiltrosPadrao(): Filtros {
+  return {
+    busca: '',
+    ...periodoMesAtual(),
+    filial: '',
+    atendente: '',
+    motivo: '',
+  }
+}
+
+function formatarData(data: string) {
+  const [ano, mes, dia] = data.split('-')
+  return `${dia}/${mes}/${ano}`
+}
+
+function descreverPeriodo(filtros: Filtros, filtrosExtrasAtivos: boolean) {
+  let descricao = 'no histórico'
+
+  if (filtros.dataInicial && filtros.dataFinal) {
+    const inicio = /^(\d{4})-(\d{2})-(\d{2})$/.exec(filtros.dataInicial)
+    const fim = /^(\d{4})-(\d{2})-(\d{2})$/.exec(filtros.dataFinal)
+    const mesCompleto = inicio &&
+      fim &&
+      inicio[1] === fim[1] &&
+      inicio[2] === fim[2] &&
+      inicio[3] === '01' &&
+      Number(fim[3]) === new Date(Number(fim[1]), Number(fim[2]), 0).getDate()
+
+    if (mesCompleto && inicio && fim) {
+      const nomeMes = new Intl.DateTimeFormat('pt-BR', { month: 'long' }).format(
+        new Date(Number(inicio[1]), Number(inicio[2]) - 1, 1),
+      )
+      descricao = `em ${nomeMes} de ${inicio[1]}`
+    } else {
+      descricao = `de ${formatarData(filtros.dataInicial)} a ${formatarData(filtros.dataFinal)}`
+    }
+  } else if (filtros.dataInicial) {
+    descricao = `a partir de ${formatarData(filtros.dataInicial)}`
+  } else if (filtros.dataFinal) {
+    descricao = `até ${formatarData(filtros.dataFinal)}`
+  }
+
+  return filtrosExtrasAtivos ? `${descricao} · com filtros` : descricao
+}
+
+function coincidePeriodo(filtros: Filtros, periodo: Periodo | null) {
+  return periodo
+    ? filtros.dataInicial === periodo.dataInicial && filtros.dataFinal === periodo.dataFinal
+    : !filtros.dataInicial && !filtros.dataFinal
 }
 
 export default function DashboardPage() {
@@ -34,15 +82,21 @@ export default function DashboardPage() {
     atendimentos,
     loading,
     erro,
-    carregarAtendimentos,
+    carregarPeriodo,
     atualizarAtendimento,
     removerAtendimento,
   } = useAtendimentos()
   const modalRef = useRef<AtendimentoModalRef>(null)
   const [atendimentoParaExcluir, setAtendimentoParaExcluir] = useState<Atendimento | null>(null)
-  const [filtros, setFiltros] = useState<Filtros>(filtrosVazios)
+  const [filtros, setFiltros] = useState<Filtros>(criarFiltrosPadrao)
   const [exportando, setExportando] = useState(false)
   const [erroExportacao, setErroExportacao] = useState('')
+  const atalhosPeriodo: { label: string; periodo: Periodo | null }[] = [
+    { label: 'Este mês', periodo: periodoMesAtual() },
+    { label: 'Mês anterior', periodo: periodoMesAnterior() },
+    { label: 'Últimos 30 dias', periodo: periodoUltimosDias(30) },
+    { label: 'Todo o período', periodo: null },
+  ]
   const atendimentosFiltrados = useMemo(
     () => filtrarAtendimentos(atendimentos, filtros),
     [atendimentos, filtros],
@@ -55,14 +109,26 @@ export default function DashboardPage() {
     filtros.dataFinal &&
     filtros.dataInicial > filtros.dataFinal,
   )
-  const filtrosAtivos = Boolean(
-    filtros.busca.trim() ||
-    filtros.dataInicial ||
-    filtros.dataFinal ||
-    filtros.filial ||
-    filtros.atendente ||
-    filtros.motivo,
+  const filtrosExtrasAtivos = Boolean(
+    filtros.busca.trim() || filtros.filial || filtros.atendente || filtros.motivo,
   )
+  const filtrosDiferemDoPadrao = (() => {
+    const padrao = criarFiltrosPadrao()
+    return filtros.busca !== padrao.busca ||
+      filtros.dataInicial !== padrao.dataInicial ||
+      filtros.dataFinal !== padrao.dataFinal ||
+      filtros.filial !== padrao.filial ||
+      filtros.atendente !== padrao.atendente ||
+      filtros.motivo !== padrao.motivo
+  })()
+  const filtrosAtivos = filtrosDiferemDoPadrao
+  const descricaoPeriodo = descreverPeriodo(filtros, filtrosExtrasAtivos)
+  useEffect(() => {
+    void carregarPeriodo({
+      dataInicial: filtros.dataInicial || undefined,
+      dataFinal: filtros.dataFinal || undefined,
+    }, 300)
+  }, [carregarPeriodo, filtros.dataInicial, filtros.dataFinal])
   const optionsTodos = (opcoes: string[]) => [
     { value: '', label: 'Todos' },
     ...opcoes.map((opcao) => ({
@@ -100,25 +166,6 @@ export default function DashboardPage() {
     return mensagem
   }
 
-  if (loading) {
-    return <p className="page-description" role="status">Carregando…</p>
-  }
-
-  if (erro) {
-    return (
-      <section className="empty-state" role="alert">
-        <p>{erro}</p>
-        <button
-          className="secondary-button"
-          onClick={() => void carregarAtendimentos()}
-          type="button"
-        >
-          Tentar de novo
-        </button>
-      </section>
-    )
-  }
-
   return (
     <>
       <section className="page-heading">
@@ -141,23 +188,47 @@ export default function DashboardPage() {
             />
           </span>
         </label>
-        <div className="dashboard-filter-field">
-          <span id="filtro-data-inicial-label">Data inicial</span>
-          <DatePicker
-            aria-labelledby="filtro-data-inicial-label"
-            label="data inicial"
-            onChange={(valor) => atualizarFiltro('dataInicial', valor)}
-            value={filtros.dataInicial}
-          />
-        </div>
-        <div className="dashboard-filter-field">
-          <span id="filtro-data-final-label">Data final</span>
-          <DatePicker
-            aria-labelledby="filtro-data-final-label"
-            label="data final"
-            onChange={(valor) => atualizarFiltro('dataFinal', valor)}
-            value={filtros.dataFinal}
-          />
+        <div className="dashboard-period-group">
+          <div className="dashboard-period-fields">
+            <div className="dashboard-filter-field">
+              <span id="filtro-data-inicial-label">Data inicial</span>
+              <DatePicker
+                aria-labelledby="filtro-data-inicial-label"
+                label="data inicial"
+                onChange={(valor) => atualizarFiltro('dataInicial', valor)}
+                value={filtros.dataInicial}
+              />
+            </div>
+            <div className="dashboard-filter-field">
+              <span id="filtro-data-final-label">Data final</span>
+              <DatePicker
+                aria-labelledby="filtro-data-final-label"
+                label="data final"
+                onChange={(valor) => atualizarFiltro('dataFinal', valor)}
+                value={filtros.dataFinal}
+              />
+            </div>
+          </div>
+          <div aria-label="Atalhos de período" className="dashboard-period-chips">
+            {atalhosPeriodo.map(({ label, periodo }) => {
+              const selecionado = coincidePeriodo(filtros, periodo)
+              return (
+                <button
+                  aria-pressed={selecionado}
+                  className={`dashboard-period-chip${selecionado ? ' dashboard-period-chip-active' : ''}`}
+                  key={label}
+                  onClick={() => setFiltros((atuais) => ({
+                    ...atuais,
+                    dataInicial: periodo?.dataInicial ?? '',
+                    dataFinal: periodo?.dataFinal ?? '',
+                  }))}
+                  type="button"
+                >
+                  {label}
+                </button>
+              )
+            })}
+          </div>
         </div>
         <div className="dashboard-filter-field">
           <span id="filtro-filial-label">Filial</span>
@@ -186,10 +257,10 @@ export default function DashboardPage() {
             value={filtros.motivo}
           />
         </div>
-        {filtrosAtivos && (
+        {filtrosDiferemDoPadrao && (
           <button
             className="secondary-button dashboard-clear-filters"
-            onClick={() => setFiltros(filtrosVazios)}
+            onClick={() => setFiltros(criarFiltrosPadrao())}
             type="button"
           >
             Limpar filtros
@@ -214,9 +285,28 @@ export default function DashboardPage() {
           A data inicial é posterior à data final. O filtro de período será ignorado até corrigir.
         </p>
       )}
+      {loading && (
+        <p className="dashboard-loading-indicator" role="status">Carregando…</p>
+      )}
+      {erro && (
+        <section className="empty-state" role="alert">
+          <p>{erro}</p>
+          <button
+            className="secondary-button"
+            onClick={() => void carregarPeriodo({
+              dataInicial: filtros.dataInicial || undefined,
+              dataFinal: filtros.dataFinal || undefined,
+            })}
+            type="button"
+          >
+            Tentar de novo
+          </button>
+        </section>
+      )}
 
       <SummaryCards
-        filtersActive={filtrosAtivos}
+        filtersActive={filtrosExtrasAtivos}
+        periodDescription={descricaoPeriodo}
         records={atendimentosFiltrados}
         period="history"
       />
@@ -228,7 +318,7 @@ export default function DashboardPage() {
           ? 'Nenhum atendimento encontrado com esses filtros'
           : undefined}
         key={JSON.stringify(filtros)}
-        onClearFilters={() => setFiltros(filtrosVazios)}
+        onClearFilters={() => setFiltros(criarFiltrosPadrao())}
         records={atendimentosFiltrados}
         period="history"
         showHistoryFilters={false}

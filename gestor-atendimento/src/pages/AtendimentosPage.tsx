@@ -1,20 +1,25 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import AtendimentosTable from '../components/AtendimentosTable'
 import AtendimentoModal, { type AtendimentoModalRef } from '../components/AtendimentoModal'
 import { PlusIcon } from '../components/Icons'
 import SummaryCards from '../components/SummaryCards'
 import { useAtendimentos } from '../context/AtendimentosContext'
 import { localDateTime } from '../lib/format'
+import { hojeLocal } from '../lib/periodos'
 
 export default function AtendimentosPage() {
   const {
     atendimentos,
     loading,
     erro,
-    carregarAtendimentos,
+    carregarPeriodo,
     adicionarAtendimento,
   } = useAtendimentos()
   const modalRef = useRef<AtendimentoModalRef>(null)
+
+  useEffect(() => {
+    void carregarPeriodo(hojeLocal())
+  }, [carregarPeriodo])
 
   if (loading) {
     return <p className="page-description" role="status">Carregando…</p>
@@ -26,7 +31,7 @@ export default function AtendimentosPage() {
         <p>{erro}</p>
         <button
           className="secondary-button"
-          onClick={() => void carregarAtendimentos()}
+          onClick={() => void carregarPeriodo(hojeLocal())}
           type="button"
         >
           Tentar de novo
