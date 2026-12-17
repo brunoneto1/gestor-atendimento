@@ -1,6 +1,8 @@
 import type { Atendimento } from '../types'
 import { supabase, type AtendimentoRow } from './supabase'
 
+const TAMANHO_BLOCO = 1000
+
 function mapearAtendimento(row: AtendimentoRow): Atendimento {
   return {
     id: row.id,
@@ -35,17 +37,71 @@ function mapearDados(atendimento: Atendimento) {
 }
 
 export async function listarAtendimentos(): Promise<Atendimento[]> {
-  const { data, error } = await supabase
+  const primeiraResposta = await supabase
     .from('atendimentos')
-    .select('*')
+    .select('*', { count: 'exact' })
     .order('data', { ascending: false })
     .order('horario', { ascending: false })
+    .order('id', { ascending: false })
+    .range(0, TAMANHO_BLOCO - 1)
 
-  if (error) {
-    throw new Error(`Não foi possível carregar os atendimentos: ${error.message}`)
+  if (primeiraResposta.error) {
+    throw new Error(
+      `Não foi possível carregar os atendimentos: ${primeiraResposta.error.message}`,
+    )
   }
 
-  return data.map(mapearAtendimento)
+  if (primeiraResposta.count === null) {
+    throw new Error(
+      'Não foi possível carregar os atendimentos: não foi possível determinar o total de registros.',
+    )
+  }
+
+  const atendimentos = [...primeiraResposta.data]
+  let blocosCarregados = 1
+  let encontrouBlocoVazio = false
+
+  while (atendimentos.length < primeiraResposta.count && blocosCarregados < 100) {
+    const inicio = atendimentos.length
+    const { data, error } = await supabase
+      .from('atendimentos')
+      .select('*')
+      .order('data', { ascending: false })
+      .order('horario', { ascending: false })
+      .order('id', { ascending: false })
+      .range(inicio, inicio + TAMANHO_BLOCO - 1)
+
+    if (error) {
+      throw new Error(`Não foi possível carregar os atendimentos: ${error.message}`)
+    }
+
+    blocosCarregados++
+    if (data.length === 0) {
+      encontrouBlocoVazio = true
+      break
+    }
+
+    atendimentos.push(...data)
+  }
+
+  if (
+    atendimentos.length < primeiraResposta.count &&
+    blocosCarregados === 100 &&
+    !encontrouBlocoVazio
+  ) {
+    throw new Error(
+      'Não foi possível carregar os atendimentos: limite de 100 blocos atingido antes de carregar todos os registros.',
+    )
+  }
+
+  const atendimentosUnicos = new Map<number, AtendimentoRow>()
+  for (const atendimento of atendimentos) {
+    if (!atendimentosUnicos.has(atendimento.id)) {
+      atendimentosUnicos.set(atendimento.id, atendimento)
+    }
+  }
+
+  return [...atendimentosUnicos.values()].map(mapearAtendimento)
 }
 
 export async function criarAtendimento(dados: Atendimento): Promise<Atendimento> {
