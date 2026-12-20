@@ -1,4 +1,5 @@
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { useState } from 'react'
 import AppLayout from './components/AppLayout'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import { AtendimentosProvider } from './context/AtendimentosContext'
@@ -21,8 +22,41 @@ function AuthenticatedLayout() {
   )
 }
 
+function RootRedirect() {
+  const { ehAdmin } = useAuth()
+  return <Navigate to={ehAdmin ? '/atendimentos' : '/dashboard'} replace />
+}
+
+function AtendimentosRoute() {
+  const { ehAdmin } = useAuth()
+  return ehAdmin ? <AtendimentosPage /> : <Navigate to="/dashboard" replace />
+}
+
 function AuthStatus() {
-  const { loading, error, retrySession } = useAuth()
+  const {
+    session,
+    loading,
+    error,
+    perfil,
+    perfilLoading,
+    perfilErro,
+    retrySession,
+    retryProfile,
+    signOut,
+  } = useAuth()
+  const [signingOut, setSigningOut] = useState(false)
+  const [signOutError, setSignOutError] = useState('')
+
+  async function sair() {
+    setSigningOut(true)
+    setSignOutError('')
+    try {
+      const message = await signOut()
+      if (message) setSignOutError(message)
+    } finally {
+      setSigningOut(false)
+    }
+  }
 
   if (loading) {
     return (
@@ -46,6 +80,49 @@ function AuthStatus() {
     )
   }
 
+  if (session && perfilLoading) {
+    return (
+      <main className="auth-status-page">
+        <p role="status">Carregando seu perfil…</p>
+      </main>
+    )
+  }
+
+  if (session && perfilErro) {
+    return (
+      <main className="auth-status-page">
+        <section aria-labelledby="profile-error-title" className="auth-status-card">
+          <h1 id="profile-error-title">Não foi possível carregar seu perfil</h1>
+          <p role="alert">{perfilErro}</p>
+          <button className="secondary-button" onClick={retryProfile} type="button">
+            Tentar de novo
+          </button>
+        </section>
+      </main>
+    )
+  }
+
+  if (session && !perfil) {
+    return (
+      <main className="auth-status-page">
+        <section aria-labelledby="profile-missing-title" className="auth-status-card">
+          <h1 id="profile-missing-title">Acesso não liberado</h1>
+          <p>Seu acesso ainda não foi liberado. Fale com o administrador do sistema.</p>
+          <p>{session.user.email}</p>
+          {signOutError && <p className="auth-inline-error" role="alert">{signOutError}</p>}
+          <button
+            className="secondary-button"
+            disabled={signingOut}
+            onClick={() => void sair()}
+            type="button"
+          >
+            {signingOut ? 'Saindo…' : 'Sair'}
+          </button>
+        </section>
+      </main>
+    )
+  }
+
   return <AppRoutes />
 }
 
@@ -54,8 +131,8 @@ function AppRoutes() {
     <Routes>
       <Route path="/login" element={<LoginPage />} />
       <Route path="/" element={<AuthenticatedLayout />}>
-        <Route index element={<Navigate to="/atendimentos" replace />} />
-        <Route path="atendimentos" element={<AtendimentosPage />} />
+        <Route index element={<RootRedirect />} />
+        <Route path="atendimentos" element={<AtendimentosRoute />} />
         <Route path="dashboard" element={<DashboardPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

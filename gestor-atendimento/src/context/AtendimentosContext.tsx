@@ -9,11 +9,13 @@ import {
 import {
   atualizarAtendimento as atualizarAtendimentoNaApi,
   criarAtendimento,
+  ErroGravacaoAtendimento,
   excluirAtendimento,
   listarAtendimentos,
   type PeriodoAtendimentos,
 } from '../lib/atendimentosApi'
 import type { Atendimento } from '../types'
+import { useAuth } from './AuthContext'
 
 type AtendimentosContextValue = {
   atendimentos: Atendimento[]
@@ -28,7 +30,14 @@ type AtendimentosContextValue = {
 
 const AtendimentosContext = createContext<AtendimentosContextValue | null>(null)
 
-function mensagemDoErro(error: unknown, fallback: string) {
+function mensagemDoErro(error: unknown, fallback: string, ehAdmin = true) {
+  if (
+    !ehAdmin &&
+    error instanceof ErroGravacaoAtendimento &&
+    (error.code === '42501' || error.code === 'PGRST116')
+  ) {
+    return 'Você não tem permissão para esta ação.'
+  }
   return error instanceof Error ? error.message : fallback
 }
 
@@ -38,6 +47,7 @@ function pertenceAoPeriodo(atendimento: Atendimento, periodo: PeriodoAtendimento
 }
 
 export function AtendimentosProvider({ children }: { children: ReactNode }) {
+  const { ehAdmin } = useAuth()
   const [atendimentos, setAtendimentos] = useState<Atendimento[]>([])
   const [loading, setLoading] = useState(true)
   const [erro, setErro] = useState<string | null>(null)
@@ -95,9 +105,9 @@ export function AtendimentosProvider({ children }: { children: ReactNode }) {
       }
       return null
     } catch (error) {
-      return mensagemDoErro(error, 'Não foi possível salvar o atendimento.')
+      return mensagemDoErro(error, 'Não foi possível salvar o atendimento.', ehAdmin)
     }
-  }, [])
+  }, [ehAdmin])
 
   const atualizarAtendimento = useCallback(async (atendimento: Atendimento) => {
     try {
@@ -114,9 +124,9 @@ export function AtendimentosProvider({ children }: { children: ReactNode }) {
       })
       return null
     } catch (error) {
-      return mensagemDoErro(error, 'Não foi possível atualizar o atendimento.')
+      return mensagemDoErro(error, 'Não foi possível atualizar o atendimento.', ehAdmin)
     }
-  }, [])
+  }, [ehAdmin])
 
   const removerAtendimento = useCallback(async (id: number) => {
     try {
@@ -124,9 +134,9 @@ export function AtendimentosProvider({ children }: { children: ReactNode }) {
       setAtendimentos((anteriores) => anteriores.filter((atendimento) => atendimento.id !== id))
       return null
     } catch (error) {
-      return mensagemDoErro(error, 'Não foi possível excluir o atendimento.')
+      return mensagemDoErro(error, 'Não foi possível excluir o atendimento.', ehAdmin)
     }
-  }, [])
+  }, [ehAdmin])
 
   return (
     <AtendimentosContext.Provider

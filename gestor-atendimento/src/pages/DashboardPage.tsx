@@ -6,7 +6,7 @@ import ConfirmDialog from '../components/ConfirmDialog'
 import DatePicker from '../components/DatePicker'
 import { DownloadIcon } from '../components/Icons'
 import Select from '../components/Select'
-import SummaryCards from '../components/SummaryCards'
+import PainelIndicadores from '../components/bento/PainelIndicadores'
 import {
   filtrarAtendimentos,
   FILTRO_SEM_FILIAL,
@@ -25,6 +25,7 @@ import {
 import { exportarAtendimentosXlsx } from '../lib/exportarExcel'
 import type { Atendimento } from '../types'
 import { useAtendimentos } from '../context/AtendimentosContext'
+import { useAuth } from '../context/AuthContext'
 
 function criarFiltrosPadrao(): Filtros {
   return {
@@ -78,6 +79,7 @@ function coincidePeriodo(filtros: Filtros, periodo: Periodo | null) {
 }
 
 export default function DashboardPage() {
+  const { ehAdmin, perfil } = useAuth()
   const {
     atendimentos,
     loading,
@@ -123,6 +125,11 @@ export default function DashboardPage() {
   })()
   const filtrosAtivos = filtrosDiferemDoPadrao
   const descricaoPeriodo = descreverPeriodo(filtros, filtrosExtrasAtivos)
+  const filiaisRestritas = perfil?.filiais ?? []
+  const avisoAcessoRestrito = filiaisRestritas.length > 0
+    ? `Visualização restrita: atendimentos sem filial e das filiais ${filiaisRestritas.join(', ')}.`
+    : 'Visualização restrita: apenas atendimentos sem filial.'
+
   useEffect(() => {
     void carregarPeriodo({
       dataInicial: filtros.dataInicial || undefined,
@@ -302,11 +309,15 @@ export default function DashboardPage() {
         </section>
       )}
 
-      <SummaryCards
-        filtersActive={filtrosExtrasAtivos}
-        periodDescription={descricaoPeriodo}
-        records={atendimentosFiltrados}
-        period="history"
+      {!ehAdmin && (
+        <p className="dashboard-restricted-notice" role="note">
+          {avisoAcessoRestrito}
+        </p>
+      )}
+      <PainelIndicadores
+        carregando={loading}
+        periodo={descricaoPeriodo}
+        registros={atendimentosFiltrados}
       />
       <p aria-live="polite" className="dashboard-results-count">
         Mostrando {atendimentosFiltrados.length} de {atendimentos.length} atendimentos
@@ -321,17 +332,25 @@ export default function DashboardPage() {
         period="history"
         showHistoryFilters={false}
         showSearch={false}
-        onEditAttendance={(atendimento) => modalRef.current?.open(atendimento)}
-        onDeleteAttendance={(atendimento) => {
-          setAtendimentoParaExcluir(atendimento)
-        }}
+        {...(ehAdmin
+          ? {
+            onEditAttendance: (atendimento: Atendimento) => modalRef.current?.open(atendimento),
+            onDeleteAttendance: (atendimento: Atendimento) => {
+              setAtendimentoParaExcluir(atendimento)
+            },
+          }
+          : {})}
       />
-      <AtendimentoModal ref={modalRef} onSave={atualizarAtendimento} />
-      <ConfirmDialog
-        cliente={atendimentoParaExcluir?.cliente ?? null}
-        onCancel={() => setAtendimentoParaExcluir(null)}
-        onConfirm={excluirAtendimento}
-      />
+      {ehAdmin && (
+        <>
+          <AtendimentoModal ref={modalRef} onSave={atualizarAtendimento} />
+          <ConfirmDialog
+            cliente={atendimentoParaExcluir?.cliente ?? null}
+            onCancel={() => setAtendimentoParaExcluir(null)}
+            onConfirm={excluirAtendimento}
+          />
+        </>
+      )}
     </>
   )
 }

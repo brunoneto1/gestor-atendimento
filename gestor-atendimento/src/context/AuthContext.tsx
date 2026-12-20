@@ -1,12 +1,18 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Session } from '@supabase/supabase-js'
+import { obterMeuPerfil, type PerfilUsuario } from '../lib/perfisApi'
 import { supabase } from '../lib/supabase'
 
 type AuthContextValue = {
   session: Session | null
   loading: boolean
   error: string | null
+  perfil: PerfilUsuario | null
+  ehAdmin: boolean
+  perfilLoading: boolean
+  perfilErro: string | null
   retrySession: () => Promise<void>
+  retryProfile: () => void
   signIn: (email: string, password: string) => Promise<string | null>
   signOut: () => Promise<string | null>
 }
@@ -14,14 +20,39 @@ type AuthContextValue = {
 const AuthContext = createContext<AuthContextValue | null>(null)
 
 function messageFromError(error: unknown, fallback: string) {
-  return error instanceof Error ? error.message : fallback
+  if (error instanceof Error) return error.message
+  if (
+    typeof error === 'object' &&
+    error !== null &&
+    'message' in error &&
+    typeof error.message === 'string'
+  ) {
+    return error.message
+  }
+  return fallback
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [perfil, setPerfil] = useState<PerfilUsuario | null>(null)
+  const [perfilLoading, setPerfilLoading] = useState(false)
+  const [perfilErro, setPerfilErro] = useState<string | null>(null)
+  const [perfilRetry, setPerfilRetry] = useState(0)
   const authRevision = useRef(0)
+  const sessionUserId = useRef<string | null>(null)
+
+  const atualizarSessao = useCallback((nextSession: Session | null) => {
+    const nextUserId = nextSession?.user.id ?? null
+    if (sessionUserId.current !== nextUserId) {
+      sessionUserId.current = nextUserId
+      setPerfil(null)
+      setPerfilErro(null)
+      setPerfilLoading(Boolean(nextUserId))
+    }
+    setSession(nextSession)
+  }, [])
 
   const carregarSessao = useCallback(async () => {
     const revisionAtStart = authRevision.current
@@ -31,7 +62,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (sessionError) throw sessionError
       if (authRevision.current !== revisionAtStart) return
 
-      setSession(data.session)
+      atualizarSessao(data.session)
       setError(null)
     } catch (sessionLoadError) {
       if (authRevision.current === revisionAtStart) {
@@ -40,7 +71,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } finally {
       if (authRevision.current === revisionAtStart) setLoading(false)
     }
-  }, [])
+  }, [atualizarSessao])
 
   useEffect(() => {
     let active = true
@@ -48,7 +79,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       authRevision.current += 1
       if (!active) return
 
-      setSession(nextSession)
+      atualizarSessao(nextSession)
       setError(null)
       setLoading(false)
     })
@@ -62,7 +93,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           return
         }
 
-        setSession(data.session)
+        atualizarSessao(data.session)
         setError(null)
       })
       .catch((sessionLoadError: unknown) => {
@@ -78,13 +109,42 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       active = false
       subscription.unsubscribe()
     }
-  }, [carregarSessao])
+  }, [atualizarSessao, carregarSessao])
+
+  useEffect(() => {
+    let active = true
+
+    if (!session?.user.id) return
+
+    void obterMeuPerfil()
+      .then((meuPerfil) => {
+        if (active) setPerfil(meuPerfil)
+      })
+      .catch((profileLoadError: unknown) => {
+        if (active) {
+          setPerfilErro(messageFromError(profileLoadError, 'Não foi possível carregar seu perfil.'))
+        }
+      })
+      .finally(() => {
+        if (active) setPerfilLoading(false)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [session?.user.id, perfilRetry])
 
   const retrySession = useCallback(async () => {
     setLoading(true)
     setError(null)
     await carregarSessao()
   }, [carregarSessao])
+
+  const retryProfile = useCallback(() => {
+    setPerfilLoading(true)
+    setPerfilErro(null)
+    setPerfilRetry((retry) => retry + 1)
+  }, [])
 
   const signIn = useCallback(async (email: string, password: string) => {
     try {
@@ -96,14 +156,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (!data.session) return 'O Supabase não retornou uma sessão válida.'
 
       authRevision.current += 1
-      setSession(data.session)
+      atualizarSessao(data.session)
       setError(null)
       setLoading(false)
       return null
     } catch (signInError) {
       return messageFromError(signInError, 'Não foi possível entrar na conta.')
     }
-  }, [])
+  }, [atualizarSessao])
 
   const signOut = useCallback(async () => {
     try {
@@ -111,16 +171,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (signOutError) return signOutError.message
 
       authRevision.current += 1
-      setSession(null)
+      atualizarSessao(null)
       return null
     } catch (signOutError) {
       return messageFromError(signOutError, 'Não foi possível sair da conta.')
     }
-  }, [])
+  }, [atualizarSessao])
 
   return (
     <AuthContext.Provider
-      value={{ session, loading, error, retrySession, signIn, signOut }}
+      value={{
+        session,
+        loading,
+        error,
+        perfil,
+        ehAdmin: perfil?.papel === 'admin',
+        perfilLoading,
+        perfilErro,
+        retrySession,
+        retryProfile,
+        signIn,
+        signOut,
+      }}
     >
       {children}
     </AuthContext.Provider>

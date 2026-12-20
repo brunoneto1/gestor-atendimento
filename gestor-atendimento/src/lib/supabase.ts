@@ -16,11 +16,20 @@ export type AtendimentoRow = {
   created_at: string
 }
 
+export type PerfilRow = {
+  user_id: string
+  papel: 'admin' | 'leitor'
+  filiais: string[]
+}
+
 type AtendimentoInsert = Omit<AtendimentoRow, 'id' | 'created_at' | 'valor'> & {
   valor: number
 }
 
 type AtendimentoUpdate = Partial<AtendimentoInsert>
+
+type PerfilInsert = PerfilRow
+type PerfilUpdate = Partial<PerfilInsert>
 
 type Database = {
   public: {
@@ -29,6 +38,12 @@ type Database = {
         Row: AtendimentoRow
         Insert: AtendimentoInsert
         Update: AtendimentoUpdate
+        Relationships: []
+      }
+      perfis: {
+        Row: PerfilRow
+        Insert: PerfilInsert
+        Update: PerfilUpdate
         Relationships: []
       }
     }

@@ -8,6 +8,16 @@ export type PeriodoAtendimentos = {
   dataFinal?: string
 }
 
+export class ErroGravacaoAtendimento extends Error {
+  readonly code: string | null
+
+  constructor(message: string, code: string | null) {
+    super(message)
+    this.name = 'ErroGravacaoAtendimento'
+    this.code = code
+  }
+}
+
 function mapearAtendimento(row: AtendimentoRow): Atendimento {
   return {
     id: row.id,
@@ -137,7 +147,10 @@ export async function criarAtendimento(dados: Atendimento): Promise<Atendimento>
     .single()
 
   if (error) {
-    throw new Error(`Não foi possível salvar o atendimento: ${error.message}`)
+    throw new ErroGravacaoAtendimento(
+      `Não foi possível salvar o atendimento: ${error.message}`,
+      error.code,
+    )
   }
 
   return mapearAtendimento(data)
@@ -152,7 +165,10 @@ export async function atualizarAtendimento(dados: Atendimento): Promise<Atendime
     .single()
 
   if (error) {
-    throw new Error(`Não foi possível atualizar o atendimento: ${error.message}`)
+    throw new ErroGravacaoAtendimento(
+      `Não foi possível atualizar o atendimento: ${error.message}`,
+      error.code,
+    )
   }
 
   return mapearAtendimento(data)
@@ -167,6 +183,9 @@ export async function excluirAtendimento(id: number): Promise<void> {
     .single()
 
   if (error) {
-    throw new Error(`Não foi possível excluir o atendimento: ${error.message}`)
+    throw new ErroGravacaoAtendimento(
+      `Não foi possível excluir o atendimento: ${error.message}`,
+      error.code,
+    )
   }
 }
