@@ -79,7 +79,11 @@ export default function LoginPage() {
             {submitting ? 'Entrando…' : 'Entrar'}
           </button>
         </form>
+        
       </section>
+      <p className="login-watermark">
+              Desenvolvido por Bruno Neto e Ribamar
+      </p>
     </main>
   )
 }
