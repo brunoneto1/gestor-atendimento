@@ -11,6 +11,7 @@ export type AtendimentoRow = {
   atendente: string
   venda: boolean
   valor: number | string
+  valor_cancelamento: number | string | null
   pedido: string
   observacoes: string
   created_at: string
@@ -22,8 +23,9 @@ export type PerfilRow = {
   filiais: string[]
 }
 
-type AtendimentoInsert = Omit<AtendimentoRow, 'id' | 'created_at' | 'valor'> & {
+type AtendimentoInsert = Omit<AtendimentoRow, 'id' | 'created_at' | 'valor' | 'valor_cancelamento'> & {
   valor: number
+  valor_cancelamento: number
 }
 
 type AtendimentoUpdate = Partial<AtendimentoInsert>

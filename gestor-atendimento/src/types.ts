@@ -9,6 +9,7 @@ export type Atendimento = {
   atendente: string
   venda: boolean
   valor: number
+  valorCancelamento: number
   pedido: string
   observacoes: string
 }

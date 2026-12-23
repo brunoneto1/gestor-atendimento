@@ -154,8 +154,10 @@ export default function PainelIndicadores({
           <AreaChart data={serieExibida} semanal={semanal} />
         </BentoTile>
 
-        <BentoTile className="bento-tile-sales" order={1} title="Vendas realizadas">
-          <strong className="bento-value">{numero.format(indicadores.vendas)}</strong>
+        <BentoTile className="bento-tile-sales" order={1} title="Valor em cancelamento">
+          <strong className="bento-value bento-highlight-value">
+            {moeda.format(indicadores.valorCancelamento)}
+          </strong>
           <MiniBars data={serieExibida} semanal={semanal} />
         </BentoTile>
 

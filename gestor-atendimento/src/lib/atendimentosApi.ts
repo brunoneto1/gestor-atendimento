@@ -30,6 +30,7 @@ function mapearAtendimento(row: AtendimentoRow): Atendimento {
     atendente: row.atendente,
     venda: row.venda,
     valor: Number(row.valor),
+    valorCancelamento: Number(row.valor_cancelamento ?? 0),
     pedido: row.pedido,
     observacoes: row.observacoes,
   }
@@ -46,6 +47,7 @@ function mapearDados(atendimento: Atendimento) {
     atendente: atendimento.atendente,
     venda: atendimento.venda,
     valor: atendimento.valor,
+    valor_cancelamento: atendimento.valorCancelamento,
     pedido: atendimento.pedido,
     observacoes: atendimento.observacoes,
   }
