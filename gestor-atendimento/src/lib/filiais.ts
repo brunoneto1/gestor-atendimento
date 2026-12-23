@@ -74,6 +74,6 @@ export const FILIAIS = [
   'FILIAL - 83 (TORITAMA)',
   'FILIAL - 84 (SANTA CRUZ II)',
   'FILIAL - 997 (CENTRO)',
-  'Pedpharma (app)',
-  'Pedepharma (site)',
+  'Pedpharma (APP)',
+  'Pedpharma (SITE)',
 ] as const

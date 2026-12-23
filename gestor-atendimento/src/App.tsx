@@ -46,6 +46,9 @@ function AuthStatus() {
   } = useAuth()
   const [signingOut, setSigningOut] = useState(false)
   const [signOutError, setSignOutError] = useState('')
+  const [emailCopied, setEmailCopied] = useState(false)
+  const [copyEmailError, setCopyEmailError] = useState('')
+  const email = session?.user.email ?? ''
 
   async function sair() {
     setSigningOut(true)
@@ -55,6 +58,16 @@ function AuthStatus() {
       if (message) setSignOutError(message)
     } finally {
       setSigningOut(false)
+    }
+  }
+
+  async function copiarEmail() {
+    setCopyEmailError('')
+    try {
+      await navigator.clipboard.writeText(email)
+      setEmailCopied(true)
+    } catch {
+      setCopyEmailError('Não foi possível copiar o e-mail. Copie-o manualmente.')
     }
   }
 
@@ -108,7 +121,16 @@ function AuthStatus() {
         <section aria-labelledby="profile-missing-title" className="auth-status-card">
           <h1 id="profile-missing-title">Acesso não liberado</h1>
           <p>Seu acesso ainda não foi liberado. Fale com o administrador do sistema.</p>
-          <p>{session.user.email}</p>
+          <p>{email}</p>
+          {copyEmailError && <p className="auth-inline-error" role="alert">{copyEmailError}</p>}
+          <button
+            className="secondary-button"
+            disabled={!email}
+            onClick={() => void copiarEmail()}
+            type="button"
+          >
+            {emailCopied ? 'E-mail copiado' : 'Copiar meu e-mail'}
+          </button>
           {signOutError && <p className="auth-inline-error" role="alert">{signOutError}</p>}
           <button
             className="secondary-button"
