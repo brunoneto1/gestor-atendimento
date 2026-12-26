@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Arquitetura atual do Gestor de Atendimento",
+    "locale": "pt-BR",
+    "output": ".archify/architecture-atual-20261226-121930/arquitetura-atual.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/brunoneto1/gestor-atendimento",
+      "revision": "d1c8627b1b6dea064a6a513bd62c40948ed21e5e"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "person",
+      "type": "external",
+      "label": "Pessoa usuária",
+      "sublabel": "Acessa pelo navegador",
+      "sources": [
+        {
+          "path": "gestor-atendimento/index.html",
+          "line": 12,
+          "end_line": 13
+        },
+        {
+          "path": "gestor-atendimento/src/pages/LoginPage.tsx",
+          "line": 88,
+          "end_line": 99
+        }
+      ]
+    },
+    {
+      "id": "cloudflare",
+      "type": "cloud",
+      "label": "Cloudflare Workers",
+      "sublabel": "Configuração: ./dist + fallback SPA",
+      "detail": "wrangler.jsonc declara a pasta de assets e o fallback de SPA; isso evidencia a configuração do alvo, não um deploy observado.",
+      "sources": [
+        {
+          "path": "gestor-atendimento/wrangler.jsonc",
+          "line": 1,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "spa",
+      "type": "frontend",
+      "label": "SPA React",
+      "sublabel": "Rotas, páginas e componentes no browser",
+      "detail": "React Router expõe /login, /atendimentos e /dashboard; rotas protegidas verificam sessão, e /atendimentos exige papel admin.",
+      "sources": [
+        {
+          "path": "gestor-atendimento/src/main.tsx",
+          "line": 1,
+          "end_line": 13
+        },
+        {
+          "path": "gestor-atendimento/src/App.tsx",
+          "line": 10,
+          "end_line": 32
+        },
+        {
+          "path": "gestor-atendimento/src/App.tsx",
+          "line": 151,
+          "end_line": 169
+        }
+      ]
+    },
+    {
+      "id": "contexts",
+      "type": "frontend",
+      "label": "Contexts de sessão e dados",
+      "sublabel": "Auth/profile + estado de atendimentos",
+      "detail": "AuthContext mantém sessão e perfil; AtendimentosContext guarda resultados, período, loading/erro e delega operações ao módulo de dados.",
+      "sources": [
+        {
+          "path": "gestor-atendimento/src/context/AuthContext.tsx",
+          "line": 47,
+          "end_line": 67
+        },
+        {
+          "path": "gestor-atendimento/src/context/AtendimentosContext.tsx",
+          "line": 49,
+          "end_line": 58
+        },
+        {
+          "path": "gestor-atendimento/src/context/AtendimentosContext.tsx",
+          "line": 83,
+          "end_line": 108
+        }
+      ]
+    },
+    {
+      "id": "data-client",
+      "type": "frontend",
+      "label": "Acesso a dados Supabase",
+      "sublabel": "Cliente JS + APIs de perfil/atendimentos",
+      "detail": "Executado no frontend: cria o cliente a partir de VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY; consulta tabelas e faz CRUD sem uma API própria no repositório.",
+      "sources": [
+        {
+          "path": "gestor-atendimento/src/lib/supabase.ts",
+          "line": 67,
+          "end_line": 82
+        },
+        {
+          "path": "gestor-atendimento/src/lib/atendimentosApi.ts",
+          "line": 56,
+          "end_line": 74
+        },
+        {
+          "path": "gestor-atendimento/src/lib/atendimentosApi.ts",
+          "line": 144,
+          "end_line": 192
+        }
+      ]
+    },
+    {
+      "id": "supabase-auth",
+      "type": "external",
+      "label": "Supabase Auth",
+      "sublabel": "Senha e OAuth Google",
+      "sources": [
+        {
+          "path": "gestor-atendimento/src/context/AuthContext.tsx",
+          "line": 161,
+          "end_line": 206
+        }
+      ]
+    },
+    {
+      "id": "supabase-db",
+      "type": "database",
+      "label": "Supabase",
+      "sublabel": "Tabelas atendimentos e perfis",
+      "detail": "O código consulta public.atendimentos e public.perfis pelo SDK. O repositório contém uma migration para valor_cancelamento; políticas remotas não são inferidas por este diagrama.",
+      "sources": [
+        {
+          "path": "gestor-atendimento/src/lib/supabase.ts",
+          "line": 36,
+          "end_line": 51
+        },
+        {
+          "path": "gestor-atendimento/src/lib/perfisApi.ts",
+          "line": 10,
+          "end_line": 34
+        },
+        {
+          "path": "gestor-atendimento/supabase/migrations/20261223144100_add_valor_cancelamento.sql",
+          "line": 1,
+          "end_line": 3
+        }
+      ]
+    },
+    {
+      "id": "xlsx",
+      "type": "frontend",
+      "label": "Exportador XLSX",
+      "sublabel": "write-excel-file/browser",
+      "sources": [
+        {
+          "path": "gestor-atendimento/src/lib/exportarExcel.ts",
+          "line": 114,
+          "end_line": 125
+        },
+        {
+          "path": "gestor-atendimento/package.json",
+          "line": 12,
+          "end_line": 18
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "static-assets",
+      "from": "cloudflare",
+      "to": "spa",
+      "label": "Assets ./dist · fallback SPA",
+      "detail": "Destino declarado em wrangler.jsonc; a configuração não comprova que a versão esteja publicada.",
+      "citations": [
+        {
+          "path": "gestor-atendimento/wrangler.jsonc",
+          "line": 4,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "browser-use",
+      "from": "person",
+      "to": "spa",
+      "label": "Login e navegação",
+      "citations": [
+        {
+          "path": "gestor-atendimento/index.html",
+          "line": 12,
+          "end_line": 13
+        },
+        {
+          "path": "gestor-atendimento/src/pages/LoginPage.tsx",
+          "line": 88,
+          "end_line": 99
+        }
+      ]
+    },
+    {
+      "id": "app-context",
+      "from": "spa",
+      "to": "contexts",
+      "label": "AuthProvider · AtendimentosProvider",
+      "detail": "AuthProvider envolve as rotas; AtendimentosProvider é montado dentro do layout autenticado.",
+      "citations": [
+        {
+          "path": "gestor-atendimento/src/App.tsx",
+          "line": 18,
+          "end_line": 21
+        },
+        {
+          "path": "gestor-atendimento/src/App.tsx",
+          "line": 165,
+          "end_line": 169
+        }
+      ]
+    },
+    {
+      "id": "auth-requests",
+      "from": "contexts",
+      "to": "supabase-auth",
+      "label": "Sessão · senha · OAuth Google · logout",
+      "variant": "security",
+      "citations": [
+        {
+          "path": "gestor-atendimento/src/context/AuthContext.tsx",
+          "line": 73,
+          "end_line": 100
+        },
+        {
+          "path": "gestor-atendimento/src/context/AuthContext.tsx",
+          "line": 161,
+          "end_line": 206
+        }
+      ]
+    },
+    {
+      "id": "auth-events",
+      "from": "supabase-auth",
+      "to": "contexts",
+      "label": "Sessão e eventos de autenticação",
+      "citations": [
+        {
+          "path": "gestor-atendimento/src/context/AuthContext.tsx",
+          "line": 88,
+          "end_line": 100
+        }
+      ]
+    },
+    {
+      "id": "data-ops",
+      "from": "contexts",
+      "to": "data-client",
+      "label": "Perfil e CRUD por período",
+      "citations": [
+        {
+          "path": "gestor-atendimento/src/context/AuthContext.tsx",
+          "line": 126,
+          "end_line": 147
+        },
+        {
+          "path": "gestor-atendimento/src/context/AtendimentosContext.tsx",
+          "line": 83,
+          "end_line": 108
+        },
+        {
+          "path": "gestor-atendimento/src/context/AtendimentosContext.tsx",
+          "line": 112,
+          "end_line": 137
+        }
+      ]
+    },
+    {
+      "id": "db-read-write",
+      "from": "data-client",
+      "to": "supabase-db",
+      "label": "SELECT · INSERT · UPDATE · DELETE",
+      "variant": "emphasis",
+      "citations": [
+        {
+          "path": "gestor-atendimento/src/lib/atendimentosApi.ts",
+          "line": 56,
+          "end_line": 74
+        },
+        {
+          "path": "gestor-atendimento/src/lib/atendimentosApi.ts",
+          "line": 144,
+          "end_line": 192
+        },
+        {
+          "path": "gestor-atendimento/src/lib/perfisApi.ts",
+          "line": 10,
+          "end_line": 18
+        }
+      ]
+    },
+    {
+      "id": "db-results",
+      "from": "supabase-db",
+      "to": "data-client",
+      "label": "Rows · count · resultado das gravações",
+      "citations": [
+        {
+          "path": "gestor-atendimento/src/lib/atendimentosApi.ts",
+          "line": 70,
+          "end_line": 90
+        },
+        {
+          "path": "gestor-atendimento/src/lib/atendimentosApi.ts",
+          "line": 144,
+          "end_line": 176
+        }
+      ]
+    },
+    {
+      "id": "data-to-context",
+      "from": "data-client",
+      "to": "contexts",
+      "label": "Dados mapeados ou erros",
+      "citations": [
+        {
+          "path": "gestor-atendimento/src/context/AtendimentosContext.tsx",
+          "line": 83,
+          "end_line": 97
+        },
+        {
+          "path": "gestor-atendimento/src/context/AtendimentosContext.tsx",
+          "line": 99,
+          "end_line": 110
+        }
+      ]
+    },
+    {
+      "id": "export-request",
+      "from": "spa",
+      "to": "xlsx",
+      "label": "Lista filtrada para exportação",
+      "citations": [
+        {
+          "path": "gestor-atendimento/src/pages/DashboardPage.tsx",
+          "line": 151,
+          "end_line": 159
+        }
+      ]
+    },
+    {
+      "id": "export-file",
+      "from": "xlsx",
+      "to": "person",
+      "label": "Gerar arquivo .xlsx",
+      "citations": [
+        {
+          "path": "gestor-atendimento/src/lib/exportarExcel.ts",
+          "line": 114,
+          "end_line": 125
+        }
+      ]
+    }
+  ]
+}

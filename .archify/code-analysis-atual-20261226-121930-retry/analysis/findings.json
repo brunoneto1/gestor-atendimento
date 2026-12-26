@@ -1,0 +1,1718 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "revision": null,
+    "baseRevision": "d1c8627b1b6dea064a6a513bd62c40948ed21e5e",
+    "sourceKind": "working-tree",
+    "root": "gestor-atendimento",
+    "url": "https://github.com/brunoneto1/gestor-atendimento.git",
+    "language": "ts",
+    "adapter": "typescript@5.9.3",
+    "adapterRevision": 32,
+    "snapshotId": "12bfc4be3b8bccfb85767c19767ca8ccf30e23f0ed148260fbfc203606e8e79a"
+  },
+  "rules": [
+    "coupling/import-cycle",
+    "coupling/cycle",
+    "coupling/hub",
+    "coupling/concentration",
+    "coupling/internal-leak",
+    "complexity/function"
+  ],
+  "summary": {
+    "errors": 0,
+    "warnings": 10,
+    "info": 13,
+    "suppressed": 0
+  },
+  "analysis": {
+    "analyzer": {
+      "name": "@archify/code-analysis",
+      "version": "0.1.0-dev.1"
+    },
+    "language": "ts",
+    "adapter": "typescript@5.9.3",
+    "adapterRevision": 32,
+    "configDigest": "84c732a1362d2dc09714b5416b0a47b9ea8b8f9c6cfe5e33473d4b4868eb4aac",
+    "ruleVersions": {
+      "complexity/function": 1,
+      "coupling/concentration": 1,
+      "coupling/cycle": 2,
+      "coupling/hub": 1,
+      "coupling/import-cycle": 3,
+      "coupling/internal-leak": 1
+    },
+    "tsProjects": [
+      {
+        "config": null,
+        "optionsDigest": "9167281fd736d5b33fbf5d47ebaf96e43bc05c1e45b269faf80a3020c23a13fd",
+        "files": [
+          "eslint.config.js"
+        ],
+        "members": [
+          "eslint.config.js"
+        ],
+        "sdkIndex": 0,
+        "sdkVersion": "5.9.3"
+      },
+      {
+        "config": "tsconfig.app.json",
+        "optionsDigest": "ef25e0b9b9b9d34e65a826a9643ad37d9f723b65dc85deaf35a4d1eaa681652b",
+        "selectionDigest": "f3a7a6f7089b2ba142b04e38e73af1346eb2c93dce599e80327d6ef5e3d7e93e",
+        "files": [
+          "src/App.tsx",
+          "src/components/AppLayout.tsx",
+          "src/components/AtendimentoModal.tsx",
+          "src/components/AtendimentosTable.tsx",
+          "src/components/Combobox.tsx",
+          "src/components/ConfirmDialog.tsx",
+          "src/components/DatePicker.tsx",
+          "src/components/Icons.tsx",
+          "src/components/Select.tsx",
+          "src/components/SummaryCards.tsx",
+          "src/components/bento/AreaChart.tsx",
+          "src/components/bento/BentoTile.tsx",
+          "src/components/bento/MeterList.tsx",
+          "src/components/bento/MiniBars.tsx",
+          "src/components/bento/PainelIndicadores.tsx",
+          "src/components/bento/Ring.tsx",
+          "src/context/AtendimentosContext.tsx",
+          "src/context/AuthContext.tsx",
+          "src/lib/atendimentoOptions.ts",
+          "src/lib/atendimentosApi.ts",
+          "src/lib/exportarExcel.ts",
+          "src/lib/filiais.ts",
+          "src/lib/filtrarAtendimentos.ts",
+          "src/lib/format.ts",
+          "src/lib/indicadores.ts",
+          "src/lib/perfisApi.ts",
+          "src/lib/periodos.ts",
+          "src/lib/supabase.ts",
+          "src/main.tsx",
+          "src/pages/AtendimentosPage.tsx",
+          "src/pages/DashboardPage.tsx",
+          "src/pages/LoginPage.tsx",
+          "src/types.ts"
+        ],
+        "members": [
+          "src/App.tsx",
+          "src/components/AppLayout.tsx",
+          "src/components/AtendimentoModal.tsx",
+          "src/components/AtendimentosTable.tsx",
+          "src/components/Combobox.tsx",
+          "src/components/ConfirmDialog.tsx",
+          "src/components/DatePicker.tsx",
+          "src/components/Icons.tsx",
+          "src/components/Select.tsx",
+          "src/components/SummaryCards.tsx",
+          "src/components/bento/AreaChart.tsx",
+          "src/components/bento/BentoTile.tsx",
+          "src/components/bento/MeterList.tsx",
+          "src/components/bento/MiniBars.tsx",
+          "src/components/bento/PainelIndicadores.tsx",
+          "src/components/bento/Ring.tsx",
+          "src/context/AtendimentosContext.tsx",
+          "src/context/AuthContext.tsx",
+          "src/lib/atendimentoOptions.ts",
+          "src/lib/atendimentosApi.ts",
+          "src/lib/exportarExcel.ts",
+          "src/lib/filiais.ts",
+          "src/lib/filtrarAtendimentos.ts",
+          "src/lib/format.ts",
+          "src/lib/indicadores.ts",
+          "src/lib/perfisApi.ts",
+          "src/lib/periodos.ts",
+          "src/lib/supabase.ts",
+          "src/main.tsx",
+          "src/pages/AtendimentosPage.tsx",
+          "src/pages/DashboardPage.tsx",
+          "src/pages/LoginPage.tsx",
+          "src/types.ts"
+        ],
+        "sdkIndex": 0,
+        "sdkVersion": "5.9.3"
+      },
+      {
+        "config": "tsconfig.node.json",
+        "optionsDigest": "dbe43d87820b732abfd8c1b05b8d42e9e6c831b243ad127ad75c298c3cbe977e",
+        "selectionDigest": "8d163aed1c03fdcaaf5df271cfa7937665fc26afca97610a18c9df72576ca8e0",
+        "files": [
+          "vite.config.ts"
+        ],
+        "members": [
+          "vite.config.ts"
+        ],
+        "sdkIndex": 0,
+        "sdkVersion": "5.9.3"
+      }
+    ],
+    "tsSdks": [
+      {
+        "version": "5.9.3",
+        "source": "bundled",
+        "status": "fallback",
+        "packagePath": null
+      }
+    ],
+    "coverage": {
+      "files": 35,
+      "excludedRoles": [
+        "generated",
+        "test"
+      ],
+      "parseErrors": []
+    }
+  },
+  "diagnostics": [
+    {
+      "id": "COMP-ec4769fefff1",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "AtendimentoModal in src/components/AtendimentoModal.tsx has cyclomatic complexity 28 (385 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "src/components/AtendimentoModal.tsx",
+        "function": "AtendimentoModal",
+        "line": 81,
+        "endLine": 465
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 25,
+          "nesting": 6
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 28,
+        "nesting": 1,
+        "deepestLine": 104,
+        "length": 385
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/components/AtendimentoModal.tsx"
+        ],
+        "lines": [
+          81,
+          465
+        ],
+        "sha256": "9f5deee0e0aa28564408bc08667cf4d62e03ddb760c7f60bf4c320fb03316074"
+      }
+    },
+    {
+      "id": "COMP-197b984d08e4",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "AtendimentoModal.<locals>.salvarAtendimento in src/components/AtendimentoModal.tsx has cyclomatic complexity 18 (66 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "src/components/AtendimentoModal.tsx",
+        "function": "AtendimentoModal.<locals>.salvarAtendimento",
+        "line": 153,
+        "endLine": 218
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 18,
+        "nesting": 2,
+        "deepestLine": 205,
+        "length": 66
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/components/AtendimentoModal.tsx"
+        ],
+        "lines": [
+          153,
+          218
+        ],
+        "sha256": "38e713427ac231bac7c76f9796485e46db02bce59c3b7bafe9079ac87fc8f4c3"
+      }
+    },
+    {
+      "id": "COMP-f159f111b501",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "AtendimentosTable in src/components/AtendimentosTable.tsx has cyclomatic complexity 56 (251 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "src/components/AtendimentosTable.tsx",
+        "function": "AtendimentosTable",
+        "line": 21,
+        "endLine": 271
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 25,
+          "nesting": 6
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 56,
+        "nesting": 0,
+        "deepestLine": 21,
+        "length": 251
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/components/AtendimentosTable.tsx"
+        ],
+        "lines": [
+          21,
+          271
+        ],
+        "sha256": "9138761516c433facbe7b1760b60ed10ee706651338afacabe2e38e7f7a91707"
+      }
+    },
+    {
+      "id": "COMP-52c52efe574d",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "Combobox in src/components/Combobox.tsx has cyclomatic complexity 19 (258 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "src/components/Combobox.tsx",
+        "function": "Combobox",
+        "line": 41,
+        "endLine": 298
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 19,
+        "nesting": 1,
+        "deepestLine": 72,
+        "length": 258
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/components/Combobox.tsx"
+        ],
+        "lines": [
+          41,
+          298
+        ],
+        "sha256": "f8b50069403a86a6893c9ec28551cc7ba049c4d2045154e169fc7938899ae7d4"
+      }
+    },
+    {
+      "id": "COMP-2ebab6d731f3",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "Combobox.<locals>.handleKeyDown in src/components/Combobox.tsx has cyclomatic complexity 19 (54 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "src/components/Combobox.tsx",
+        "function": "Combobox.<locals>.handleKeyDown",
+        "line": 177,
+        "endLine": 230
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 19,
+        "nesting": 2,
+        "deepestLine": 181,
+        "length": 54
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/components/Combobox.tsx"
+        ],
+        "lines": [
+          177,
+          230
+        ],
+        "sha256": "d0436ef3111694d9178414460849fa981cd666031e7f67ef74bec563ccbba8c0"
+      }
+    },
+    {
+      "id": "COMP-4d5e2142c734",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "DatePicker in src/components/DatePicker.tsx has cyclomatic complexity 23 (330 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "src/components/DatePicker.tsx",
+        "function": "DatePicker",
+        "line": 45,
+        "endLine": 374
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 23,
+        "nesting": 1,
+        "deepestLine": 66,
+        "length": 330
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/components/DatePicker.tsx"
+        ],
+        "lines": [
+          45,
+          374
+        ],
+        "sha256": "bcd0945b6bebd0772afed07a85d43ecdb63ef46dde5e1e12426cbf465fd1002b"
+      }
+    },
+    {
+      "id": "COMP-11a32b4fd4f4",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "Select in src/components/Select.tsx has cyclomatic complexity 17 (185 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "src/components/Select.tsx",
+        "function": "Select",
+        "line": 27,
+        "endLine": 211
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 17,
+        "nesting": 1,
+        "deepestLine": 47,
+        "length": 185
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/components/Select.tsx"
+        ],
+        "lines": [
+          27,
+          211
+        ],
+        "sha256": "97172b489fdf4c7d2b8660b434292a3f42ac3647b8eaec681e9c241f0298d48b"
+      }
+    },
+    {
+      "id": "COMP-fe7b2b8ee7ab",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "Select.<locals>.handleKeyDown in src/components/Select.tsx has cyclomatic complexity 16 (33 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "src/components/Select.tsx",
+        "function": "Select.<locals>.handleKeyDown",
+        "line": 111,
+        "endLine": 143
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 16,
+        "nesting": 2,
+        "deepestLine": 120,
+        "length": 33
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/components/Select.tsx"
+        ],
+        "lines": [
+          111,
+          143
+        ],
+        "sha256": "36e1634b5d8657904917e19b617a53d4ff10974fafb6aee4afee142e05ac2eae"
+      }
+    },
+    {
+      "id": "COMP-68696eae2154",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "AtendimentosProvider in src/context/AtendimentosContext.tsx has cyclomatic complexity 19 (109 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "src/context/AtendimentosContext.tsx",
+        "function": "AtendimentosProvider",
+        "line": 49,
+        "endLine": 157
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 19,
+        "nesting": 2,
+        "deepestLine": 85,
+        "length": 109
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/context/AtendimentosContext.tsx"
+        ],
+        "lines": [
+          49,
+          157
+        ],
+        "sha256": "cae94451842992e1b8c42fcca191bc078da73afaa5de4ec92ab5eb3dcded9c0b"
+      }
+    },
+    {
+      "id": "COMP-dd2eb2f10530",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "AuthProvider in src/context/AuthContext.tsx has cyclomatic complexity 29 (191 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "src/context/AuthContext.tsx",
+        "function": "AuthProvider",
+        "line": 47,
+        "endLine": 237
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 25,
+          "nesting": 6
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 29,
+        "nesting": 2,
+        "deepestLine": 74,
+        "length": 191
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/context/AuthContext.tsx"
+        ],
+        "lines": [
+          47,
+          237
+        ],
+        "sha256": "d259a1cdc424a01b64dadc7b64d016b70809c756d8836ef6c3f1e6696af9af22"
+      }
+    },
+    {
+      "id": "COMP-fba86c58e638",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "listarAtendimentos in src/lib/atendimentosApi.ts has cyclomatic complexity 16 (87 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "src/lib/atendimentosApi.ts",
+        "function": "listarAtendimentos",
+        "line": 56,
+        "endLine": 142
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 16,
+        "nesting": 2,
+        "deepestLine": 98,
+        "length": 87
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/lib/atendimentosApi.ts"
+        ],
+        "lines": [
+          56,
+          142
+        ],
+        "sha256": "ab52bab72ee9e9435ab87fe355bdc247038dc41b1b5184ede5c2800165e57a1c"
+      }
+    },
+    {
+      "id": "COMP-021613c694a0",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "filtrarAtendimentos in src/lib/filtrarAtendimentos.ts has cyclomatic complexity 20 (57 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "src/lib/filtrarAtendimentos.ts",
+        "function": "filtrarAtendimentos",
+        "line": 22,
+        "endLine": 78
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 20,
+        "nesting": 3,
+        "deepestLine": 47,
+        "length": 57
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/lib/filtrarAtendimentos.ts"
+        ],
+        "lines": [
+          22,
+          78
+        ],
+        "sha256": "486ddfd8fd3bd086e0bc47886137801df8d31e45242dab15744a702021d4b4d4"
+      }
+    },
+    {
+      "id": "COMP-01aca0f2d8ce",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "serieDiaria in src/lib/indicadores.ts has cyclomatic complexity 15 (54 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "src/lib/indicadores.ts",
+        "function": "serieDiaria",
+        "line": 110,
+        "endLine": 163
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 15,
+        "nesting": 2,
+        "deepestLine": 119,
+        "length": 54
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/lib/indicadores.ts"
+        ],
+        "lines": [
+          110,
+          163
+        ],
+        "sha256": "c828190dcb7ee96bac18b2ab77f8b42e031452f1789fad7c7b2549f99644c3f9"
+      }
+    },
+    {
+      "id": "COMP-f3db53844882",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "DashboardPage in src/pages/DashboardPage.tsx has cyclomatic complexity 33 (276 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "src/pages/DashboardPage.tsx",
+        "function": "DashboardPage",
+        "line": 81,
+        "endLine": 356
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 25,
+          "nesting": 6
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 33,
+        "nesting": 0,
+        "deepestLine": 81,
+        "length": 276
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/pages/DashboardPage.tsx"
+        ],
+        "lines": [
+          81,
+          356
+        ],
+        "sha256": "fd3deced4e48e3e7ea8ee585ca5a2de956f06dc2fd862c0e5b2ea19c607204ae"
+      }
+    },
+    {
+      "id": "COUP-3a5b3c6ce292",
+      "code": "coupling/concentration",
+      "dimension": "coupling",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "src: 4 of the other 6 modules depend on it directly or through other modules (67%). This is a static fact about where the project is concentrated, not proof that the module should be split.",
+      "subject": {
+        "module": "src"
+      },
+      "evidence": {
+        "reasons": [
+          "reach"
+        ],
+        "reach": {
+          "dependents": 4,
+          "direct": 4,
+          "dependencies": 3,
+          "modules": 6,
+          "share": 0.67,
+          "sample": [
+            "src-components",
+            "src-context",
+            "src-lib",
+            "src-pages"
+          ]
+        },
+        "threshold": {
+          "reachShare": 0.5,
+          "sizeShare": 0.4,
+          "minModules": 6
+        }
+      },
+      "supportedFixes": [
+        "keep what dependents use small and stable: every change to it has to be checked against all of them",
+        "check whether most dependents need everything in it; a part only one or two modules use can live next to them",
+        "if this concentration is intended (a shared kernel, one cohesive responsibility), accept the finding with that reason"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/App.tsx",
+          "src/main.tsx",
+          "src/types.ts"
+        ],
+        "sha256": "1fce7e7e69b240af4b59140cd2a54e7562741b8c309d1b632388e1bed78423df"
+      }
+    },
+    {
+      "id": "COUP-34dc23aeccd8",
+      "code": "coupling/concentration",
+      "dimension": "coupling",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "src/components: 4 of the other 6 modules depend on it directly or through other modules (67%); it holds 52% of the analyzed source lines (2423 of 4681, in 15 files). This is a static fact about where the project is concentrated, not proof that the module should be split.",
+      "subject": {
+        "module": "src-components"
+      },
+      "evidence": {
+        "reasons": [
+          "reach",
+          "size"
+        ],
+        "reach": {
+          "dependents": 4,
+          "direct": 2,
+          "dependencies": 3,
+          "modules": 6,
+          "share": 0.67,
+          "sample": [
+            "src",
+            "src-context",
+            "src-lib",
+            "src-pages"
+          ]
+        },
+        "size": {
+          "loc": 2423,
+          "totalLoc": 4681,
+          "files": 15,
+          "share": 0.52
+        },
+        "threshold": {
+          "reachShare": 0.5,
+          "sizeShare": 0.4,
+          "minModules": 6
+        }
+      },
+      "supportedFixes": [
+        "keep what dependents use small and stable: every change to it has to be checked against all of them",
+        "check whether most dependents need everything in it; a part only one or two modules use can live next to them",
+        "list the reasons this module changes; parts that change for different reasons are candidates to separate",
+        "if this concentration is intended (a shared kernel, one cohesive responsibility), accept the finding with that reason"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/components/AppLayout.tsx",
+          "src/components/AtendimentoModal.tsx",
+          "src/components/AtendimentosTable.tsx",
+          "src/components/Combobox.tsx",
+          "src/components/ConfirmDialog.tsx",
+          "src/components/DatePicker.tsx",
+          "src/components/Icons.tsx",
+          "src/components/Select.tsx",
+          "src/components/SummaryCards.tsx",
+          "src/components/bento/AreaChart.tsx",
+          "src/components/bento/BentoTile.tsx",
+          "src/components/bento/MeterList.tsx",
+          "src/components/bento/MiniBars.tsx",
+          "src/components/bento/PainelIndicadores.tsx",
+          "src/components/bento/Ring.tsx"
+        ],
+        "sha256": "2b4be282c5e7db89fddec133f098872357f1ff9b132dda8595b426b2221e03ed"
+      }
+    },
+    {
+      "id": "COUP-ff992f1a9bdd",
+      "code": "coupling/concentration",
+      "dimension": "coupling",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "src/context: 4 of the other 6 modules depend on it directly or through other modules (67%). This is a static fact about where the project is concentrated, not proof that the module should be split.",
+      "subject": {
+        "module": "src-context"
+      },
+      "evidence": {
+        "reasons": [
+          "reach"
+        ],
+        "reach": {
+          "dependents": 4,
+          "direct": 3,
+          "dependencies": 2,
+          "modules": 6,
+          "share": 0.67,
+          "sample": [
+            "src",
+            "src-components",
+            "src-lib",
+            "src-pages"
+          ]
+        },
+        "threshold": {
+          "reachShare": 0.5,
+          "sizeShare": 0.4,
+          "minModules": 6
+        }
+      },
+      "supportedFixes": [
+        "keep what dependents use small and stable: every change to it has to be checked against all of them",
+        "check whether most dependents need everything in it; a part only one or two modules use can live next to them",
+        "if this concentration is intended (a shared kernel, one cohesive responsibility), accept the finding with that reason"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/context/AtendimentosContext.tsx",
+          "src/context/AuthContext.tsx"
+        ],
+        "sha256": "8cc00c4f32995e79dbc10f30a31d0075db0f00b0da2dd1cf0d0eecdb9bd60ff0"
+      }
+    },
+    {
+      "id": "COUP-178a813c0545",
+      "code": "coupling/concentration",
+      "dimension": "coupling",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "src/lib: 4 of the other 6 modules depend on it directly or through other modules (67%). This is a static fact about where the project is concentrated, not proof that the module should be split.",
+      "subject": {
+        "module": "src-lib"
+      },
+      "evidence": {
+        "reasons": [
+          "reach"
+        ],
+        "reach": {
+          "dependents": 4,
+          "direct": 3,
+          "dependencies": 1,
+          "modules": 6,
+          "share": 0.67,
+          "sample": [
+            "src",
+            "src-components",
+            "src-context",
+            "src-pages"
+          ]
+        },
+        "threshold": {
+          "reachShare": 0.5,
+          "sizeShare": 0.4,
+          "minModules": 6
+        }
+      },
+      "supportedFixes": [
+        "keep what dependents use small and stable: every change to it has to be checked against all of them",
+        "check whether most dependents need everything in it; a part only one or two modules use can live next to them",
+        "if this concentration is intended (a shared kernel, one cohesive responsibility), accept the finding with that reason"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/lib/atendimentoOptions.ts",
+          "src/lib/atendimentosApi.ts",
+          "src/lib/exportarExcel.ts",
+          "src/lib/filiais.ts",
+          "src/lib/filtrarAtendimentos.ts",
+          "src/lib/format.ts",
+          "src/lib/indicadores.ts",
+          "src/lib/perfisApi.ts",
+          "src/lib/periodos.ts",
+          "src/lib/supabase.ts"
+        ],
+        "sha256": "b4ecbaf3637dfebd60ea7e3c9f242239e883cde16b07735fe6b33117f4c7e47a"
+      }
+    },
+    {
+      "id": "COUP-adc52f8c5e0f",
+      "code": "coupling/concentration",
+      "dimension": "coupling",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "src/pages: 4 of the other 6 modules depend on it directly or through other modules (67%). This is a static fact about where the project is concentrated, not proof that the module should be split.",
+      "subject": {
+        "module": "src-pages"
+      },
+      "evidence": {
+        "reasons": [
+          "reach"
+        ],
+        "reach": {
+          "dependents": 4,
+          "direct": 1,
+          "dependencies": 4,
+          "modules": 6,
+          "share": 0.67,
+          "sample": [
+            "src",
+            "src-components",
+            "src-context",
+            "src-lib"
+          ]
+        },
+        "threshold": {
+          "reachShare": 0.5,
+          "sizeShare": 0.4,
+          "minModules": 6
+        }
+      },
+      "supportedFixes": [
+        "keep what dependents use small and stable: every change to it has to be checked against all of them",
+        "check whether most dependents need everything in it; a part only one or two modules use can live next to them",
+        "if this concentration is intended (a shared kernel, one cohesive responsibility), accept the finding with that reason"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/pages/AtendimentosPage.tsx",
+          "src/pages/DashboardPage.tsx",
+          "src/pages/LoginPage.tsx"
+        ],
+        "sha256": "bd585fa67c354362ff90014ef0a5b2f7c8f4d400ea30ef53b4b30807c157af0c"
+      }
+    },
+    {
+      "id": "COUP-74097888e13e",
+      "code": "coupling/cycle",
+      "dimension": "coupling",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "5 modules form a package-level dependency component containing deferred, conditional, or type-only edges: src → src/components → src. This grouping does not establish initialization behavior; it may also contain module-scope subcycles.",
+      "subject": {
+        "modules": [
+          "src",
+          "src-components",
+          "src-context",
+          "src-lib",
+          "src-pages"
+        ]
+      },
+      "evidence": {
+        "kind": "mixed",
+        "path": [
+          "src",
+          "src-components"
+        ],
+        "edges": [
+          {
+            "from": "src",
+            "to": "src-components",
+            "weight": 1,
+            "lazy": 0,
+            "deferred": false
+          },
+          {
+            "from": "src",
+            "to": "src-context",
+            "weight": 2,
+            "lazy": 0,
+            "deferred": false
+          },
+          {
+            "from": "src",
+            "to": "src-pages",
+            "weight": 3,
+            "lazy": 0,
+            "deferred": false
+          },
+          {
+            "from": "src-components",
+            "to": "src",
+            "weight": 4,
+            "lazy": 0,
+            "deferred": true
+          },
+          {
+            "from": "src-components",
+            "to": "src-context",
+            "weight": 2,
+            "lazy": 0,
+            "deferred": false
+          },
+          {
+            "from": "src-components",
+            "to": "src-lib",
+            "weight": 8,
+            "lazy": 0,
+            "deferred": false
+          },
+          {
+            "from": "src-context",
+            "to": "src",
+            "weight": 1,
+            "lazy": 0,
+            "deferred": true
+          },
+          {
+            "from": "src-context",
+            "to": "src-lib",
+            "weight": 3,
+            "lazy": 0,
+            "deferred": false
+          },
+          {
+            "from": "src-lib",
+            "to": "src",
+            "weight": 4,
+            "lazy": 0,
+            "deferred": true
+          },
+          {
+            "from": "src-pages",
+            "to": "src",
+            "weight": 1,
+            "lazy": 0,
+            "deferred": true
+          },
+          {
+            "from": "src-pages",
+            "to": "src-components",
+            "weight": 12,
+            "lazy": 0,
+            "deferred": false
+          },
+          {
+            "from": "src-pages",
+            "to": "src-context",
+            "weight": 4,
+            "lazy": 0,
+            "deferred": false
+          },
+          {
+            "from": "src-pages",
+            "to": "src-lib",
+            "weight": 6,
+            "lazy": 0,
+            "deferred": false
+          }
+        ],
+        "closingLazyImports": [],
+        "imports": [
+          {
+            "file": "src/App.tsx",
+            "line": 3,
+            "to": "src/components/AppLayout.tsx"
+          },
+          {
+            "file": "src/App.tsx",
+            "line": 4,
+            "to": "src/context/AuthContext.tsx"
+          },
+          {
+            "file": "src/App.tsx",
+            "line": 5,
+            "to": "src/context/AtendimentosContext.tsx"
+          },
+          {
+            "file": "src/App.tsx",
+            "line": 6,
+            "to": "src/pages/AtendimentosPage.tsx"
+          },
+          {
+            "file": "src/App.tsx",
+            "line": 7,
+            "to": "src/pages/DashboardPage.tsx"
+          },
+          {
+            "file": "src/components/AtendimentoModal.tsx",
+            "line": 13,
+            "to": "src/types.ts",
+            "typeOnly": true
+          },
+          {
+            "file": "src/components/AtendimentosTable.tsx",
+            "line": 3,
+            "to": "src/types.ts",
+            "typeOnly": true
+          },
+          {
+            "file": "src/components/AppLayout.tsx",
+            "line": 3,
+            "to": "src/context/AuthContext.tsx"
+          },
+          {
+            "file": "src/components/AtendimentoModal.tsx",
+            "line": 14,
+            "to": "src/context/AtendimentosContext.tsx"
+          },
+          {
+            "file": "src/components/AtendimentoModal.tsx",
+            "line": 10,
+            "to": "src/lib/format.ts"
+          },
+          {
+            "file": "src/components/AtendimentoModal.tsx",
+            "line": 11,
+            "to": "src/lib/atendimentoOptions.ts"
+          },
+          {
+            "file": "src/context/AtendimentosContext.tsx",
+            "line": 17,
+            "to": "src/types.ts",
+            "typeOnly": true
+          }
+        ],
+        "totalImports": 51,
+        "threshold": null
+      },
+      "supportedFixes": [
+        "move the shared piece both sides need into a new leaf module",
+        "invert one edge by passing the dependency in as a parameter",
+        "if one direction is a single import, check whether it is a convenience re-export that can be dropped"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/App.tsx",
+          "src/components/AppLayout.tsx",
+          "src/components/AtendimentoModal.tsx",
+          "src/components/AtendimentosTable.tsx",
+          "src/components/Combobox.tsx",
+          "src/components/ConfirmDialog.tsx",
+          "src/components/DatePicker.tsx",
+          "src/components/Icons.tsx",
+          "src/components/Select.tsx",
+          "src/components/SummaryCards.tsx",
+          "src/components/bento/AreaChart.tsx",
+          "src/components/bento/BentoTile.tsx",
+          "src/components/bento/MeterList.tsx",
+          "src/components/bento/MiniBars.tsx",
+          "src/components/bento/PainelIndicadores.tsx",
+          "src/components/bento/Ring.tsx",
+          "src/context/AtendimentosContext.tsx",
+          "src/context/AuthContext.tsx",
+          "src/lib/atendimentoOptions.ts",
+          "src/lib/atendimentosApi.ts",
+          "src/lib/exportarExcel.ts",
+          "src/lib/filiais.ts",
+          "src/lib/filtrarAtendimentos.ts",
+          "src/lib/format.ts",
+          "src/lib/indicadores.ts",
+          "src/lib/perfisApi.ts",
+          "src/lib/periodos.ts",
+          "src/lib/supabase.ts",
+          "src/main.tsx",
+          "src/pages/AtendimentosPage.tsx",
+          "src/pages/DashboardPage.tsx",
+          "src/pages/LoginPage.tsx",
+          "src/types.ts"
+        ],
+        "sha256": "42f45994ac7d3a6a5f2733425915ce76ad49649111be96f4e7269534c1789372"
+      }
+    },
+    {
+      "id": "COUP-9cba5b4e4de2",
+      "code": "coupling/internal-leak",
+      "dimension": "coupling",
+      "severity": "info",
+      "confidence": 1,
+      "message": "src/components has no entry file: 2 modules import 10 of its 15 files directly (13 imports).",
+      "subject": {
+        "module": "src-components"
+      },
+      "evidence": {
+        "entries": [],
+        "entrySource": "none",
+        "internalFiles": [
+          "src/components/AppLayout.tsx",
+          "src/components/AtendimentoModal.tsx",
+          "src/components/AtendimentosTable.tsx",
+          "src/components/Combobox.tsx",
+          "src/components/ConfirmDialog.tsx",
+          "src/components/DatePicker.tsx",
+          "src/components/Icons.tsx",
+          "src/components/Select.tsx",
+          "src/components/SummaryCards.tsx",
+          "src/components/bento/PainelIndicadores.tsx"
+        ],
+        "moduleFiles": 15,
+        "consumers": [
+          "src",
+          "src-pages"
+        ],
+        "viaEntry": 0,
+        "totalImports": 13,
+        "files": [
+          "src/App.tsx",
+          "src/pages/AtendimentosPage.tsx",
+          "src/pages/DashboardPage.tsx"
+        ],
+        "imports": [
+          {
+            "file": "src/App.tsx",
+            "line": 3,
+            "to": "src/components/AppLayout.tsx"
+          },
+          {
+            "file": "src/pages/AtendimentosPage.tsx",
+            "line": 2,
+            "to": "src/components/AtendimentosTable.tsx"
+          },
+          {
+            "file": "src/pages/AtendimentosPage.tsx",
+            "line": 3,
+            "to": "src/components/AtendimentoModal.tsx"
+          },
+          {
+            "file": "src/pages/AtendimentosPage.tsx",
+            "line": 4,
+            "to": "src/components/Icons.tsx"
+          },
+          {
+            "file": "src/pages/AtendimentosPage.tsx",
+            "line": 5,
+            "to": "src/components/SummaryCards.tsx"
+          },
+          {
+            "file": "src/pages/DashboardPage.tsx",
+            "line": 2,
+            "to": "src/components/AtendimentosTable.tsx"
+          },
+          {
+            "file": "src/pages/DashboardPage.tsx",
+            "line": 3,
+            "to": "src/components/AtendimentoModal.tsx"
+          },
+          {
+            "file": "src/pages/DashboardPage.tsx",
+            "line": 4,
+            "to": "src/components/Combobox.tsx"
+          },
+          {
+            "file": "src/pages/DashboardPage.tsx",
+            "line": 5,
+            "to": "src/components/ConfirmDialog.tsx"
+          },
+          {
+            "file": "src/pages/DashboardPage.tsx",
+            "line": 6,
+            "to": "src/components/DatePicker.tsx"
+          },
+          {
+            "file": "src/pages/DashboardPage.tsx",
+            "line": 7,
+            "to": "src/components/Icons.tsx"
+          },
+          {
+            "file": "src/pages/DashboardPage.tsx",
+            "line": 8,
+            "to": "src/components/Select.tsx"
+          },
+          {
+            "file": "src/pages/DashboardPage.tsx",
+            "line": 9,
+            "to": "src/components/bento/PainelIndicadores.tsx"
+          }
+        ],
+        "threshold": {
+          "minFiles": 3
+        }
+      },
+      "supportedFixes": [
+        "add an entry file to src/components that re-exports what other modules use, and import from it",
+        "if deep imports are the project convention, set rules.coupling.internalLeak.entries or ignore the rule in the analysis config"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/App.tsx",
+          "src/components/AppLayout.tsx",
+          "src/components/AtendimentoModal.tsx",
+          "src/components/AtendimentosTable.tsx",
+          "src/components/Combobox.tsx",
+          "src/components/ConfirmDialog.tsx",
+          "src/components/DatePicker.tsx",
+          "src/components/Icons.tsx",
+          "src/components/Select.tsx",
+          "src/components/SummaryCards.tsx",
+          "src/components/bento/PainelIndicadores.tsx",
+          "src/pages/AtendimentosPage.tsx",
+          "src/pages/DashboardPage.tsx"
+        ],
+        "sha256": "f1c734c23bf26bff29a8a30fc34e035c32266c9780a140be8b08817ecde7d424"
+      }
+    },
+    {
+      "id": "COUP-4d312e40b6cf",
+      "code": "coupling/internal-leak",
+      "dimension": "coupling",
+      "severity": "info",
+      "confidence": 1,
+      "message": "src/lib has no entry file: 3 modules import 10 of its 10 files directly (17 imports).",
+      "subject": {
+        "module": "src-lib"
+      },
+      "evidence": {
+        "entries": [],
+        "entrySource": "none",
+        "internalFiles": [
+          "src/lib/atendimentoOptions.ts",
+          "src/lib/atendimentosApi.ts",
+          "src/lib/exportarExcel.ts",
+          "src/lib/filiais.ts",
+          "src/lib/filtrarAtendimentos.ts",
+          "src/lib/format.ts",
+          "src/lib/indicadores.ts",
+          "src/lib/perfisApi.ts",
+          "src/lib/periodos.ts",
+          "src/lib/supabase.ts"
+        ],
+        "moduleFiles": 10,
+        "consumers": [
+          "src-components",
+          "src-context",
+          "src-pages"
+        ],
+        "viaEntry": 0,
+        "totalImports": 17,
+        "files": [
+          "src/components/AtendimentoModal.tsx",
+          "src/components/AtendimentosTable.tsx",
+          "src/components/SummaryCards.tsx",
+          "src/components/bento/AreaChart.tsx",
+          "src/components/bento/MiniBars.tsx",
+          "src/components/bento/PainelIndicadores.tsx",
+          "src/context/AtendimentosContext.tsx",
+          "src/context/AuthContext.tsx",
+          "src/pages/AtendimentosPage.tsx",
+          "src/pages/DashboardPage.tsx"
+        ],
+        "imports": [
+          {
+            "file": "src/components/AtendimentoModal.tsx",
+            "line": 10,
+            "to": "src/lib/format.ts"
+          },
+          {
+            "file": "src/components/AtendimentoModal.tsx",
+            "line": 11,
+            "to": "src/lib/atendimentoOptions.ts"
+          },
+          {
+            "file": "src/components/AtendimentoModal.tsx",
+            "line": 12,
+            "to": "src/lib/filiais.ts"
+          },
+          {
+            "file": "src/components/AtendimentosTable.tsx",
+            "line": 2,
+            "to": "src/lib/format.ts"
+          },
+          {
+            "file": "src/components/SummaryCards.tsx",
+            "line": 1,
+            "to": "src/lib/format.ts"
+          },
+          {
+            "file": "src/components/bento/AreaChart.tsx",
+            "line": 1,
+            "to": "src/lib/indicadores.ts",
+            "typeOnly": true
+          },
+          {
+            "file": "src/components/bento/MiniBars.tsx",
+            "line": 1,
+            "to": "src/lib/indicadores.ts",
+            "typeOnly": true
+          },
+          {
+            "file": "src/components/bento/PainelIndicadores.tsx",
+            "line": 2,
+            "to": "src/lib/indicadores.ts"
+          },
+          {
+            "file": "src/context/AtendimentosContext.tsx",
+            "line": 9,
+            "to": "src/lib/atendimentosApi.ts"
+          },
+          {
+            "file": "src/context/AuthContext.tsx",
+            "line": 3,
+            "to": "src/lib/perfisApi.ts"
+          },
+          {
+            "file": "src/context/AuthContext.tsx",
+            "line": 4,
+            "to": "src/lib/supabase.ts"
+          },
+          {
+            "file": "src/pages/AtendimentosPage.tsx",
+            "line": 7,
+            "to": "src/lib/format.ts"
+          },
+          {
+            "file": "src/pages/AtendimentosPage.tsx",
+            "line": 8,
+            "to": "src/lib/periodos.ts"
+          },
+          {
+            "file": "src/pages/DashboardPage.tsx",
+            "line": 10,
+            "to": "src/lib/filtrarAtendimentos.ts"
+          },
+          {
+            "file": "src/pages/DashboardPage.tsx",
+            "line": 18,
+            "to": "src/lib/format.ts"
+          },
+          {
+            "file": "src/pages/DashboardPage.tsx",
+            "line": 19,
+            "to": "src/lib/periodos.ts"
+          },
+          {
+            "file": "src/pages/DashboardPage.tsx",
+            "line": 25,
+            "to": "src/lib/exportarExcel.ts"
+          }
+        ],
+        "threshold": {
+          "minFiles": 3
+        }
+      },
+      "supportedFixes": [
+        "add an entry file to src/lib that re-exports what other modules use, and import from it",
+        "if deep imports are the project convention, set rules.coupling.internalLeak.entries or ignore the rule in the analysis config"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/components/AtendimentoModal.tsx",
+          "src/components/AtendimentosTable.tsx",
+          "src/components/SummaryCards.tsx",
+          "src/components/bento/AreaChart.tsx",
+          "src/components/bento/MiniBars.tsx",
+          "src/components/bento/PainelIndicadores.tsx",
+          "src/context/AtendimentosContext.tsx",
+          "src/context/AuthContext.tsx",
+          "src/lib/atendimentoOptions.ts",
+          "src/lib/atendimentosApi.ts",
+          "src/lib/exportarExcel.ts",
+          "src/lib/filiais.ts",
+          "src/lib/filtrarAtendimentos.ts",
+          "src/lib/format.ts",
+          "src/lib/indicadores.ts",
+          "src/lib/perfisApi.ts",
+          "src/lib/periodos.ts",
+          "src/lib/supabase.ts",
+          "src/pages/AtendimentosPage.tsx",
+          "src/pages/DashboardPage.tsx"
+        ],
+        "sha256": "e4ff62804ae7951712e69746de59c06de44378e8b96b7dd1e9602fdec59d071a"
+      }
+    },
+    {
+      "id": "COUP-8235900c981d",
+      "code": "coupling/internal-leak",
+      "dimension": "coupling",
+      "severity": "info",
+      "confidence": 1,
+      "message": "src/pages has no entry file: 1 module imports 3 of its 3 files directly (3 imports).",
+      "subject": {
+        "module": "src-pages"
+      },
+      "evidence": {
+        "entries": [],
+        "entrySource": "none",
+        "internalFiles": [
+          "src/pages/AtendimentosPage.tsx",
+          "src/pages/DashboardPage.tsx",
+          "src/pages/LoginPage.tsx"
+        ],
+        "moduleFiles": 3,
+        "consumers": [
+          "src"
+        ],
+        "viaEntry": 0,
+        "totalImports": 3,
+        "files": [
+          "src/App.tsx"
+        ],
+        "imports": [
+          {
+            "file": "src/App.tsx",
+            "line": 6,
+            "to": "src/pages/AtendimentosPage.tsx"
+          },
+          {
+            "file": "src/App.tsx",
+            "line": 7,
+            "to": "src/pages/DashboardPage.tsx"
+          },
+          {
+            "file": "src/App.tsx",
+            "line": 8,
+            "to": "src/pages/LoginPage.tsx"
+          }
+        ],
+        "threshold": {
+          "minFiles": 3
+        }
+      },
+      "supportedFixes": [
+        "add an entry file to src/pages that re-exports what other modules use, and import from it",
+        "if deep imports are the project convention, set rules.coupling.internalLeak.entries or ignore the rule in the analysis config"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/App.tsx",
+          "src/pages/AtendimentosPage.tsx",
+          "src/pages/DashboardPage.tsx",
+          "src/pages/LoginPage.tsx"
+        ],
+        "sha256": "f591ddc48f3d749734ecd8c981e038bdde8b0b37d3d81d37df2c1b5cbcd15ca9"
+      }
+    }
+  ]
+}

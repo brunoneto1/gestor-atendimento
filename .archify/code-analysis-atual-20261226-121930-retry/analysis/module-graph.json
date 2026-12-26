@@ -1,0 +1,531 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "revision": null,
+    "baseRevision": "d1c8627b1b6dea064a6a513bd62c40948ed21e5e",
+    "sourceKind": "working-tree",
+    "root": "gestor-atendimento",
+    "url": "https://github.com/brunoneto1/gestor-atendimento.git",
+    "language": "ts",
+    "adapter": "typescript@5.9.3",
+    "adapterRevision": 32,
+    "snapshotId": "12bfc4be3b8bccfb85767c19767ca8ccf30e23f0ed148260fbfc203606e8e79a"
+  },
+  "grouping": {
+    "depth": 2,
+    "packageBoundaries": true,
+    "groups": []
+  },
+  "excluded": {
+    "roles": [
+      "generated",
+      "test"
+    ],
+    "files": 0
+  },
+  "modules": [
+    {
+      "id": "eslint-config",
+      "label": "eslint.config.js",
+      "path": "",
+      "files": 1,
+      "loc": 22,
+      "fanIn": 0,
+      "fanOut": 0,
+      "instability": null,
+      "entry": [
+        "eslint.config.js"
+      ]
+    },
+    {
+      "id": "src",
+      "label": "src",
+      "path": "src",
+      "files": 3,
+      "loc": 203,
+      "fanIn": 4,
+      "fanOut": 3,
+      "instability": 0.429,
+      "entry": [
+        "src/types.ts",
+        "src/main.tsx",
+        "src/App.tsx"
+      ]
+    },
+    {
+      "id": "src-components",
+      "label": "src/components",
+      "path": "src/components",
+      "files": 15,
+      "loc": 2423,
+      "fanIn": 2,
+      "fanOut": 3,
+      "instability": 0.6,
+      "entry": [
+        "src/components/AtendimentoModal.tsx",
+        "src/components/AtendimentosTable.tsx",
+        "src/components/Icons.tsx"
+      ]
+    },
+    {
+      "id": "src-context",
+      "label": "src/context",
+      "path": "src/context",
+      "files": 2,
+      "loc": 414,
+      "fanIn": 3,
+      "fanOut": 2,
+      "instability": 0.4,
+      "entry": [
+        "src/context/AtendimentosContext.tsx",
+        "src/context/AuthContext.tsx"
+      ]
+    },
+    {
+      "id": "src-lib",
+      "label": "src/lib",
+      "path": "src/lib",
+      "files": 10,
+      "loc": 1025,
+      "fanIn": 3,
+      "fanOut": 1,
+      "instability": 0.25,
+      "entry": [
+        "src/lib/format.ts",
+        "src/lib/indicadores.ts",
+        "src/lib/periodos.ts"
+      ]
+    },
+    {
+      "id": "src-pages",
+      "label": "src/pages",
+      "path": "src/pages",
+      "files": 3,
+      "loc": 579,
+      "fanIn": 1,
+      "fanOut": 4,
+      "instability": 0.8,
+      "entry": [
+        "src/pages/AtendimentosPage.tsx",
+        "src/pages/DashboardPage.tsx",
+        "src/pages/LoginPage.tsx"
+      ]
+    },
+    {
+      "id": "vite-config",
+      "label": "vite.config.ts",
+      "path": "",
+      "files": 1,
+      "loc": 15,
+      "fanIn": 0,
+      "fanOut": 0,
+      "instability": null,
+      "entry": [
+        "vite.config.ts"
+      ]
+    }
+  ],
+  "fileModules": {
+    "eslint.config.js": "eslint-config",
+    "src/App.tsx": "src",
+    "src/components/AppLayout.tsx": "src-components",
+    "src/components/AtendimentoModal.tsx": "src-components",
+    "src/components/AtendimentosTable.tsx": "src-components",
+    "src/components/Combobox.tsx": "src-components",
+    "src/components/ConfirmDialog.tsx": "src-components",
+    "src/components/DatePicker.tsx": "src-components",
+    "src/components/Icons.tsx": "src-components",
+    "src/components/Select.tsx": "src-components",
+    "src/components/SummaryCards.tsx": "src-components",
+    "src/components/bento/AreaChart.tsx": "src-components",
+    "src/components/bento/BentoTile.tsx": "src-components",
+    "src/components/bento/MeterList.tsx": "src-components",
+    "src/components/bento/MiniBars.tsx": "src-components",
+    "src/components/bento/PainelIndicadores.tsx": "src-components",
+    "src/components/bento/Ring.tsx": "src-components",
+    "src/context/AtendimentosContext.tsx": "src-context",
+    "src/context/AuthContext.tsx": "src-context",
+    "src/lib/atendimentoOptions.ts": "src-lib",
+    "src/lib/atendimentosApi.ts": "src-lib",
+    "src/lib/exportarExcel.ts": "src-lib",
+    "src/lib/filiais.ts": "src-lib",
+    "src/lib/filtrarAtendimentos.ts": "src-lib",
+    "src/lib/format.ts": "src-lib",
+    "src/lib/indicadores.ts": "src-lib",
+    "src/lib/perfisApi.ts": "src-lib",
+    "src/lib/periodos.ts": "src-lib",
+    "src/lib/supabase.ts": "src-lib",
+    "src/main.tsx": "src",
+    "src/pages/AtendimentosPage.tsx": "src-pages",
+    "src/pages/DashboardPage.tsx": "src-pages",
+    "src/pages/LoginPage.tsx": "src-pages",
+    "src/types.ts": "src",
+    "vite.config.ts": "vite-config"
+  },
+  "edges": [
+    {
+      "from": "src",
+      "to": "src-components",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "src/App.tsx",
+          "line": 3,
+          "to": "src/components/AppLayout.tsx"
+        }
+      ]
+    },
+    {
+      "from": "src",
+      "to": "src-context",
+      "weight": 2,
+      "kinds": {
+        "eager": 2,
+        "static": 2
+      },
+      "evidence": [
+        {
+          "file": "src/App.tsx",
+          "line": 4,
+          "to": "src/context/AuthContext.tsx"
+        },
+        {
+          "file": "src/App.tsx",
+          "line": 5,
+          "to": "src/context/AtendimentosContext.tsx"
+        }
+      ]
+    },
+    {
+      "from": "src",
+      "to": "src-pages",
+      "weight": 3,
+      "kinds": {
+        "eager": 3,
+        "static": 3
+      },
+      "evidence": [
+        {
+          "file": "src/App.tsx",
+          "line": 6,
+          "to": "src/pages/AtendimentosPage.tsx"
+        },
+        {
+          "file": "src/App.tsx",
+          "line": 7,
+          "to": "src/pages/DashboardPage.tsx"
+        },
+        {
+          "file": "src/App.tsx",
+          "line": 8,
+          "to": "src/pages/LoginPage.tsx"
+        }
+      ]
+    },
+    {
+      "from": "src-components",
+      "to": "src",
+      "weight": 4,
+      "kinds": {
+        "eager": 0,
+        "static": 4,
+        "typeOnly": 4
+      },
+      "evidence": [
+        {
+          "file": "src/components/AtendimentoModal.tsx",
+          "line": 13,
+          "to": "src/types.ts",
+          "typeOnly": true
+        },
+        {
+          "file": "src/components/AtendimentosTable.tsx",
+          "line": 3,
+          "to": "src/types.ts",
+          "typeOnly": true
+        },
+        {
+          "file": "src/components/SummaryCards.tsx",
+          "line": 2,
+          "to": "src/types.ts",
+          "typeOnly": true
+        },
+        {
+          "file": "src/components/bento/PainelIndicadores.tsx",
+          "line": 11,
+          "to": "src/types.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "from": "src-components",
+      "to": "src-context",
+      "weight": 2,
+      "kinds": {
+        "eager": 2,
+        "static": 2
+      },
+      "evidence": [
+        {
+          "file": "src/components/AppLayout.tsx",
+          "line": 3,
+          "to": "src/context/AuthContext.tsx"
+        },
+        {
+          "file": "src/components/AtendimentoModal.tsx",
+          "line": 14,
+          "to": "src/context/AtendimentosContext.tsx"
+        }
+      ]
+    },
+    {
+      "from": "src-components",
+      "to": "src-lib",
+      "weight": 8,
+      "kinds": {
+        "eager": 6,
+        "static": 8,
+        "typeOnly": 2
+      },
+      "evidence": [
+        {
+          "file": "src/components/AtendimentoModal.tsx",
+          "line": 10,
+          "to": "src/lib/format.ts"
+        },
+        {
+          "file": "src/components/AtendimentoModal.tsx",
+          "line": 11,
+          "to": "src/lib/atendimentoOptions.ts"
+        },
+        {
+          "file": "src/components/AtendimentoModal.tsx",
+          "line": 12,
+          "to": "src/lib/filiais.ts"
+        },
+        {
+          "file": "src/components/AtendimentosTable.tsx",
+          "line": 2,
+          "to": "src/lib/format.ts"
+        },
+        {
+          "file": "src/components/SummaryCards.tsx",
+          "line": 1,
+          "to": "src/lib/format.ts"
+        }
+      ]
+    },
+    {
+      "from": "src-context",
+      "to": "src",
+      "weight": 1,
+      "kinds": {
+        "eager": 0,
+        "static": 1,
+        "typeOnly": 1
+      },
+      "evidence": [
+        {
+          "file": "src/context/AtendimentosContext.tsx",
+          "line": 17,
+          "to": "src/types.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "from": "src-context",
+      "to": "src-lib",
+      "weight": 3,
+      "kinds": {
+        "eager": 3,
+        "static": 3
+      },
+      "evidence": [
+        {
+          "file": "src/context/AtendimentosContext.tsx",
+          "line": 9,
+          "to": "src/lib/atendimentosApi.ts"
+        },
+        {
+          "file": "src/context/AuthContext.tsx",
+          "line": 3,
+          "to": "src/lib/perfisApi.ts"
+        },
+        {
+          "file": "src/context/AuthContext.tsx",
+          "line": 4,
+          "to": "src/lib/supabase.ts"
+        }
+      ]
+    },
+    {
+      "from": "src-lib",
+      "to": "src",
+      "weight": 4,
+      "kinds": {
+        "eager": 0,
+        "static": 4,
+        "typeOnly": 4
+      },
+      "evidence": [
+        {
+          "file": "src/lib/atendimentosApi.ts",
+          "line": 1,
+          "to": "src/types.ts",
+          "typeOnly": true
+        },
+        {
+          "file": "src/lib/exportarExcel.ts",
+          "line": 2,
+          "to": "src/types.ts",
+          "typeOnly": true
+        },
+        {
+          "file": "src/lib/filtrarAtendimentos.ts",
+          "line": 1,
+          "to": "src/types.ts",
+          "typeOnly": true
+        },
+        {
+          "file": "src/lib/indicadores.ts",
+          "line": 2,
+          "to": "src/types.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "from": "src-pages",
+      "to": "src",
+      "weight": 1,
+      "kinds": {
+        "eager": 0,
+        "static": 1,
+        "typeOnly": 1
+      },
+      "evidence": [
+        {
+          "file": "src/pages/DashboardPage.tsx",
+          "line": 26,
+          "to": "src/types.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "from": "src-pages",
+      "to": "src-components",
+      "weight": 12,
+      "kinds": {
+        "eager": 12,
+        "static": 12
+      },
+      "evidence": [
+        {
+          "file": "src/pages/AtendimentosPage.tsx",
+          "line": 2,
+          "to": "src/components/AtendimentosTable.tsx"
+        },
+        {
+          "file": "src/pages/AtendimentosPage.tsx",
+          "line": 3,
+          "to": "src/components/AtendimentoModal.tsx"
+        },
+        {
+          "file": "src/pages/AtendimentosPage.tsx",
+          "line": 4,
+          "to": "src/components/Icons.tsx"
+        },
+        {
+          "file": "src/pages/AtendimentosPage.tsx",
+          "line": 5,
+          "to": "src/components/SummaryCards.tsx"
+        },
+        {
+          "file": "src/pages/DashboardPage.tsx",
+          "line": 2,
+          "to": "src/components/AtendimentosTable.tsx"
+        }
+      ]
+    },
+    {
+      "from": "src-pages",
+      "to": "src-context",
+      "weight": 4,
+      "kinds": {
+        "eager": 4,
+        "static": 4
+      },
+      "evidence": [
+        {
+          "file": "src/pages/AtendimentosPage.tsx",
+          "line": 6,
+          "to": "src/context/AtendimentosContext.tsx"
+        },
+        {
+          "file": "src/pages/DashboardPage.tsx",
+          "line": 27,
+          "to": "src/context/AtendimentosContext.tsx"
+        },
+        {
+          "file": "src/pages/DashboardPage.tsx",
+          "line": 28,
+          "to": "src/context/AuthContext.tsx"
+        },
+        {
+          "file": "src/pages/LoginPage.tsx",
+          "line": 3,
+          "to": "src/context/AuthContext.tsx"
+        }
+      ]
+    },
+    {
+      "from": "src-pages",
+      "to": "src-lib",
+      "weight": 6,
+      "kinds": {
+        "eager": 6,
+        "static": 6
+      },
+      "evidence": [
+        {
+          "file": "src/pages/AtendimentosPage.tsx",
+          "line": 7,
+          "to": "src/lib/format.ts"
+        },
+        {
+          "file": "src/pages/AtendimentosPage.tsx",
+          "line": 8,
+          "to": "src/lib/periodos.ts"
+        },
+        {
+          "file": "src/pages/DashboardPage.tsx",
+          "line": 10,
+          "to": "src/lib/filtrarAtendimentos.ts"
+        },
+        {
+          "file": "src/pages/DashboardPage.tsx",
+          "line": 18,
+          "to": "src/lib/format.ts"
+        },
+        {
+          "file": "src/pages/DashboardPage.tsx",
+          "line": 19,
+          "to": "src/lib/periodos.ts"
+        }
+      ]
+    }
+  ],
+  "unresolved": {
+    "external": 37,
+    "outside": 0,
+    "unknown": 2,
+    "opaque": 0
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "mode": "standalone",
+  "ir": null,
+  "map": null,
+  "inputs": {
+    "graphSha256": "c1714928bf42d4e56db066f810cca186f9d5e612c772166b1fa20f2043221cf4",
+    "findingsSha256": "4240e2c2432c948974a9cd2679408e6f4cf94e6c638a12cf6e57bf1dc6914bc1"
+  },
+  "run": {
+    "locale": "en",
+    "openAnalysis": true,
+    "resume": {
+      "command": "node C:\\Users\\Bruuno\\Projects\\gestor-atendimento\\.agents\\skills\\archify\\bin\\archify.mjs start C:\\Users\\Bruuno\\Projects\\gestor-atendimento\\gestor-atendimento --out C:\\Users\\Bruuno\\Projects\\gestor-atendimento\\.archify\\code-analysis-atual-20261226-121930-retry --locale en --language ts --baseline C:\\Users\\Bruuno\\Projects\\gestor-atendimento\\.archify\\code-analysis-atual-20261226-121930-retry\\baseline.json --quality standard",
+      "shell": "cmd.exe"
+    },
+    "suppressed": [],
+    "exclude": [
+      "**/node_modules/**",
+      "**/dist/**",
+      "**/build/**",
+      "**/target/**/*.java",
+      "**/target/**/*.kt",
+      "**/coverage/**",
+      "**/*.d.ts",
+      "**/venv/**",
+      "**/venv-*/**",
+      "**/.venv/**",
+      "**/site-packages/**",
+      "**/__pycache__/**",
+      "**/.pytest_cache/**",
+      "**/.git/**",
+      "**/_archive/**"
+    ],
+    "otherLanguages": [],
+    "boundaries": null
+  }
+}

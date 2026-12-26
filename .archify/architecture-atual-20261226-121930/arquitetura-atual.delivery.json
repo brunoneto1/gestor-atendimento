@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "9ba1bcb9-b029-4fc6-be58-7e7fcbf95471",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\Bruuno\\Projects\\gestor-atendimento\\.archify\\architecture-atual-20261226-121930\\candidate.json",
+  "output": "C:\\Users\\Bruuno\\Projects\\gestor-atendimento\\.archify\\architecture-atual-20261226-121930\\arquitetura-atual.html",
+  "specification": {
+    "sha256": "7bc0287f2423bb5cc6fe9d9d21492f30c8bd0f1d6b877e7981d3c85b2e276368",
+    "bytes": 10355
+  },
+  "artifact": {
+    "sha256": "6f95b8cf8fbcd488e638cc9b7c6f27fa9a5eaf477a8c9547e9f39a068b2b279b",
+    "bytes": 1246966
+  }
+}
