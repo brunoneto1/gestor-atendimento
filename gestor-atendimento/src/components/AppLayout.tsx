@@ -7,6 +7,18 @@ export default function AppLayout() {
   const { session, ehAdmin, signOut } = useAuth()
   const [signingOut, setSigningOut] = useState(false)
   const [signOutError, setSignOutError] = useState('')
+  const metadata = session?.user.user_metadata
+  const nomeCompleto = typeof metadata?.full_name === 'string'
+    ? metadata.full_name
+    : typeof metadata?.name === 'string'
+      ? metadata.name
+      : ''
+  const avatarUrl = typeof metadata?.avatar_url === 'string'
+    ? metadata.avatar_url
+    : typeof metadata?.picture === 'string'
+      ? metadata.picture
+      : ''
+  const mostrarPerfilGoogle = Boolean(nomeCompleto && avatarUrl)
 
   async function handleSignOut() {
     setSigningOut(true)
@@ -27,10 +39,20 @@ export default function AppLayout() {
         </Link>
         <div className="topbar-caption">PAINEL DE ATENDIMENTO</div>
         <div className="profile" aria-label="Perfil do usuário">
-          <span aria-hidden="true" className="profile-avatar">
-            {session?.user.email?.[0]?.toLocaleUpperCase() ?? 'U'}
+          {mostrarPerfilGoogle ? (
+            <img
+              alt={`Foto de ${nomeCompleto}`}
+              className="profile-avatar profile-avatar-image"
+              src={avatarUrl}
+            />
+          ) : (
+            <span aria-hidden="true" className="profile-avatar">
+              {session?.user.email?.[0]?.toLocaleUpperCase() ?? 'U'}
+            </span>
+          )}
+          <span className="profile-name">
+            {mostrarPerfilGoogle ? nomeCompleto : session?.user.email ?? 'Usuário'}
           </span>
-          <span className="profile-name">{session?.user.email ?? 'Usuário'}</span>
           <button
             aria-label="Sair da conta"
             className="logout-button"

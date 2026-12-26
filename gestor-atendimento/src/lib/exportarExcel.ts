@@ -87,6 +87,15 @@ const colunas: Column<Atendimento>[] = [
     }),
   },
   {
+    header: cabecalho('Valor em cancelamento'),
+    width: 22,
+    cell: (atendimento) => ({
+      value: atendimento.valorCancelamento ?? 0,
+      type: Number,
+      format: '[$R$-416] #,##0.00',
+    }),
+  },
+  {
     header: cabecalho('Nº do pedido'),
     width: 22,
     cell: (atendimento) => ({ value: atendimento.pedido, type: String }),

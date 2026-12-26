@@ -161,6 +161,10 @@
   font-size: 12px;
 }
 
+.profile-avatar-image {
+  object-fit: cover;
+}
+
 .logout-button {
   min-height: 32px;
   padding: 0 10px;
@@ -250,6 +254,48 @@
   flex-direction: column;
   gap: 15px;
   margin-top: 24px;
+}
+
+.google-signin-button {
+  width: 100%;
+  min-height: 42px;
+  margin-top: 22px;
+  border-color: var(--border);
+  color: var(--foreground);
+  background: var(--surface-muted);
+}
+
+.google-signin-button:hover:not(:disabled) {
+  border-color: var(--primary-hover);
+  background: #39262d;
+}
+
+.google-signin-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.google-logo {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 17px;
+  color: var(--subtle);
+  font-size: 10px;
+}
+
+.login-divider::before,
+.login-divider::after {
+  height: 1px;
+  flex: 1;
+  background: var(--border);
+  content: '';
 }
 
 .login-field {

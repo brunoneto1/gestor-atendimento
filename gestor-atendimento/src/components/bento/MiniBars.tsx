@@ -5,6 +5,11 @@ type MiniBarsProps = {
   semanal: boolean
 }
 
+const moeda = new Intl.NumberFormat('pt-BR', {
+  style: 'currency',
+  currency: 'BRL',
+})
+
 function formatarData(data: string) {
   const [, mes, dia] = data.split('-')
   return `${dia}/${mes}`
@@ -14,7 +19,7 @@ export default function MiniBars({ data, semanal }: MiniBarsProps) {
   if (data.length === 0) {
     return (
       <div
-        aria-label="Vendas por dia: sem dados no período."
+        aria-label="Valor em cancelamento por dia: sem dados no período."
         className="bento-chart-empty"
         role="img"
       >
@@ -23,18 +28,25 @@ export default function MiniBars({ data, semanal }: MiniBarsProps) {
     )
   }
 
-  const maior = Math.max(...data.map((item) => item.vendas), 1)
-  const totalVendas = data.reduce((total, item) => total + item.vendas, 0)
+  const maior = Math.max(...data.map((item) => item.valorCancelamento)) || 1
+  const totalCanceladoEmCentavos = data.reduce(
+    (total, item) => total + Math.round(item.valorCancelamento * 100),
+    0,
+  )
+  const totalCancelado = moeda.format(totalCanceladoEmCentavos / 100)
 
   return (
     <div
-      aria-label={`Vendas por ${semanal ? 'semana' : 'dia'}: ${totalVendas} vendas no período.`}
+      aria-label={`Valor em cancelamento por ${semanal ? 'semana' : 'dia'}: ${totalCancelado} no período.`}
       className="bento-mini-bars"
       role="img"
     >
       {data.map((item, index) => {
-        const height = item.vendas === 0 ? 2 : Math.max(8, (item.vendas / maior) * 100)
-        const label = `${formatarData(item.data)} · ${item.vendas} ${item.vendas === 1 ? 'venda' : 'vendas'}`
+        const height = item.valorCancelamento === 0
+          ? 2
+          : Math.max(8, (item.valorCancelamento / maior) * 100)
+        const valor = moeda.format(item.valorCancelamento)
+        const label = `${formatarData(item.data)} · ${valor} em cancelamentos`
         return (
           <span
             aria-hidden="true"

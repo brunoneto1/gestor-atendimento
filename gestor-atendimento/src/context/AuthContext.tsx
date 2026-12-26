@@ -14,10 +14,22 @@ type AuthContextValue = {
   retrySession: () => Promise<void>
   retryProfile: () => void
   signIn: (email: string, password: string) => Promise<string | null>
+  signInWithGoogle: (destination: string) => Promise<string | null>
   signOut: () => Promise<string | null>
 }
 
+export const GOOGLE_AUTH_DESTINATION_KEY = 'google-auth-destination'
+
 const AuthContext = createContext<AuthContextValue | null>(null)
+
+function limparDestinoGoogle() {
+  try {
+    sessionStorage.removeItem(GOOGLE_AUTH_DESTINATION_KEY)
+    return null
+  } catch {
+    return 'Não foi possível limpar o destino salvo para o login com Google.'
+  }
+}
 
 function messageFromError(error: unknown, fallback: string) {
   if (error instanceof Error) return error.message
@@ -165,6 +177,30 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [atualizarSessao])
 
+  const signInWithGoogle = useCallback(async (destination: string) => {
+    try {
+      sessionStorage.setItem(GOOGLE_AUTH_DESTINATION_KEY, destination)
+      const { error: signInError } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: `${window.location.origin}/login`,
+          queryParams: { prompt: 'select_account' },
+        },
+      })
+
+      if (signInError) {
+        const erroLimpeza = limparDestinoGoogle()
+        return erroLimpeza ? `${signInError.message} ${erroLimpeza}` : signInError.message
+      }
+
+      return null
+    } catch (signInError) {
+      const mensagem = messageFromError(signInError, 'Não foi possível entrar com o Google.')
+      const erroLimpeza = limparDestinoGoogle()
+      return erroLimpeza ? `${mensagem} ${erroLimpeza}` : mensagem
+    }
+  }, [])
+
   const signOut = useCallback(async () => {
     try {
       const { error: signOutError } = await supabase.auth.signOut()
@@ -191,6 +227,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         retrySession,
         retryProfile,
         signIn,
+        signInWithGoogle,
         signOut,
       }}
     >

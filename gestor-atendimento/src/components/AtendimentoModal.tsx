@@ -26,6 +26,7 @@ type FormularioAtendimento = {
   atendente: string
   venda: string
   valor: string
+  valorCancelamento: string
   pedido: string
   observacoes: string
 }
@@ -50,6 +51,7 @@ function novoFormulario(): FormularioAtendimento {
     atendente: '',
     venda: 'nao',
     valor: '',
+    valorCancelamento: '',
     pedido: '',
     observacoes: '',
   }
@@ -111,6 +113,7 @@ const AtendimentoModal = forwardRef<AtendimentoModalRef, AtendimentoModalProps>(
         atendente: atendimento.atendente,
         venda: atendimento.venda ? 'sim' : 'nao',
         valor: atendimento.venda ? String(atendimento.valor) : '',
+        valorCancelamento: String(atendimento.valorCancelamento ?? 0),
         pedido: atendimento.pedido,
         observacoes: atendimento.observacoes,
       })
@@ -162,9 +165,20 @@ const AtendimentoModal = forwardRef<AtendimentoModalRef, AtendimentoModalProps>(
     }
 
     const valor = form.venda === 'sim' ? Number(form.valor.replace(',', '.')) : 0
+    const valorCancelamento = form.motivo === 'Cancelamento'
+      ? Number(form.valorCancelamento.replace(',', '.'))
+      : 0
 
     if (form.venda === 'sim' && (!Number.isFinite(valor) || valor < 0)) {
       setErro('Informe um valor de venda válido.')
+      return
+    }
+
+    if (
+      form.motivo === 'Cancelamento' &&
+      (!form.valorCancelamento || !Number.isFinite(valorCancelamento) || valorCancelamento < 0)
+    ) {
+      setErro('Informe um valor de cancelamento válido.')
       return
     }
 
@@ -183,6 +197,7 @@ const AtendimentoModal = forwardRef<AtendimentoModalRef, AtendimentoModalProps>(
         atendente: form.atendente.trim(),
         venda: form.venda === 'sim',
         valor,
+        valorCancelamento,
         pedido: form.pedido.trim(),
         observacoes: form.observacoes.trim(),
       })
@@ -390,6 +405,21 @@ const AtendimentoModal = forwardRef<AtendimentoModalRef, AtendimentoModalProps>(
                   required
                   type="number"
                   value={form.valor}
+                  step="0.01"
+                />
+              </label>
+            )}
+            {form.motivo === 'Cancelamento' && (
+              <label className="form-field">
+                <span>Valor em cancelamento (R$) <b>*</b></span>
+                <input
+                  inputMode="decimal"
+                  min="0"
+                  onChange={(event) => atualizarCampo('valorCancelamento', event.target.value)}
+                  placeholder="0,00"
+                  required
+                  type="number"
+                  value={form.valorCancelamento}
                   step="0.01"
                 />
               </label>

@@ -5,6 +5,7 @@ export type Indicadores = {
   total: number
   vendas: number
   valorVendas: number
+  valorCancelamento: number
   conversao: number
   ticketMedio: number | null
 }
@@ -14,6 +15,7 @@ export type ItemSerie = {
   atendimentos: number
   vendas: number
   valor: number
+  valorCancelamento: number
 }
 
 export type IndicadorMotivo = {
@@ -81,17 +83,23 @@ function dataLocal(data: Date) {
 export function calcularIndicadores(lista: Atendimento[]): Indicadores {
   let vendas = 0
   let valorEmCentavos = 0
+  let valorCancelamentoEmCentavos = 0
 
   for (const atendimento of lista) {
-    if (!atendimento.venda) continue
-    vendas++
-    valorEmCentavos += emCentavos(atendimento.valor)
+    if (atendimento.venda) {
+      vendas++
+      valorEmCentavos += emCentavos(atendimento.valor)
+    }
+    if (atendimento.motivo.trim().toLocaleLowerCase('pt-BR') === 'cancelamento') {
+      valorCancelamentoEmCentavos += emCentavos(atendimento.valorCancelamento ?? 0)
+    }
   }
 
   return {
     total: lista.length,
     vendas,
     valorVendas: valorEmCentavos / 100,
+    valorCancelamento: valorCancelamentoEmCentavos / 100,
     conversao: conversao(vendas, lista.length),
     ticketMedio: vendas === 0
       ? null
@@ -100,7 +108,12 @@ export function calcularIndicadores(lista: Atendimento[]): Indicadores {
 }
 
 export function serieDiaria(lista: Atendimento[]): ItemSerie[] {
-  const porData = new Map<string, { atendimentos: number; vendas: number; valor: number }>()
+  const porData = new Map<string, {
+    atendimentos: number
+    vendas: number
+    valor: number
+    valorCancelamento: number
+  }>()
 
   for (const atendimento of lista) {
     if (!componentesData(atendimento.data)) continue
@@ -108,12 +121,16 @@ export function serieDiaria(lista: Atendimento[]): ItemSerie[] {
       atendimentos: 0,
       vendas: 0,
       valor: 0,
+      valorCancelamento: 0,
     }
 
     indicador.atendimentos++
     if (atendimento.venda) {
       indicador.vendas++
       indicador.valor += emCentavos(atendimento.valor)
+    }
+    if (atendimento.motivo.trim().toLocaleLowerCase('pt-BR') === 'cancelamento') {
+      indicador.valorCancelamento += emCentavos(atendimento.valorCancelamento ?? 0)
     }
     porData.set(atendimento.data, indicador)
   }
@@ -137,6 +154,7 @@ export function serieDiaria(lista: Atendimento[]): ItemSerie[] {
       atendimentos: indicador?.atendimentos ?? 0,
       vendas: indicador?.vendas ?? 0,
       valor: (indicador?.valor ?? 0) / 100,
+      valorCancelamento: (indicador?.valorCancelamento ?? 0) / 100,
     })
     cursor.setDate(cursor.getDate() + 1)
   }
@@ -145,7 +163,12 @@ export function serieDiaria(lista: Atendimento[]): ItemSerie[] {
 }
 
 export function serieSemanal(serie: ItemSerie[]): ItemSerie[] {
-  const porSemana = new Map<string, { atendimentos: number; vendas: number; valor: number }>()
+  const porSemana = new Map<string, {
+    atendimentos: number
+    vendas: number
+    valor: number
+    valorCancelamento: number
+  }>()
 
   for (const item of serie) {
     const partes = componentesData(item.data)
@@ -158,10 +181,12 @@ export function serieSemanal(serie: ItemSerie[]): ItemSerie[] {
       atendimentos: 0,
       vendas: 0,
       valor: 0,
+      valorCancelamento: 0,
     }
     indicador.atendimentos += item.atendimentos
     indicador.vendas += item.vendas
     indicador.valor += emCentavos(item.valor)
+    indicador.valorCancelamento += emCentavos(item.valorCancelamento)
     porSemana.set(dataSemana, indicador)
   }
 
@@ -172,6 +197,7 @@ export function serieSemanal(serie: ItemSerie[]): ItemSerie[] {
       atendimentos: indicador.atendimentos,
       vendas: indicador.vendas,
       valor: indicador.valor / 100,
+      valorCancelamento: indicador.valorCancelamento / 100,
     }))
 }
 
